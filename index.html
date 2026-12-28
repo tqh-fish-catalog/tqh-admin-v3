@@ -143,6 +143,21 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 #albums33 summary{cursor:pointer;font-size:13px}
 #jobLabel{background:var(--bg);font-weight:700}
 #recap{max-height:40dvh;overflow:auto}
+</style><style>
+#codes331{width:min(560px,96vw);max-height:88dvh;border:0;border-radius:18px;padding:0;background:var(--surface);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+#codes331::backdrop{background:#0c223b88}
+#codes331 small{display:block;overflow-wrap:anywhere;line-height:1.4;margin:3px 0}
+#codes331 input{font-size:16px;width:100%;min-width:0;box-sizing:border-box}
+#codes331 button{min-height:42px}
+#codes331 .codeRow{display:grid;grid-template-columns:clamp(74px,22vw,112px) minmax(0,1fr) 38px;gap:10px;align-items:center;border-top:1px solid var(--line);padding:12px}
+#codes331 .codeRow button{padding:0;font-size:20px}
+.codeRow img,.codeRow video{width:100%;height:104px;object-fit:contain;background:#e9eff1;border-radius:9px}
+.codeHead,.codeFoot{padding:14px;background:var(--surface)}
+.codeHead b{font-size:19px}
+#codes331 .codeFoot{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:6px;border-top:1px solid var(--line);padding-bottom:max(14px,env(safe-area-inset-bottom))}
+#codes331 .codeFoot button{padding:7px 10px}
+#codes331 .codeFoot button:disabled{opacity:.45}
+.codeErr{color:#a63826}.codeOK{color:#11665f}
 </style></head>
 <body>
 <div id="loginView" class="login" hidden>
@@ -157,7 +172,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   <header><h1>Reservations</h1><div class="toggleLang"><button type="button" data-lang="th">ไทย</button><button type="button" data-lang="en">English</button></div><span id="who"></span><button id="bell" aria-label="Notifications">🔔<span class="bdg" id="bn" hidden>0</span></button><button id="oc">Org Codes</button><button id="refresh">Refresh</button><button id="logout">Log out</button></header>
   <div class="wrap">
     <section id="desk">
-<div class="offerHead"><strong>THAI QIAN HU &nbsp; / &nbsp; V3.3 · <span>Sales offers</span></strong><button id="album33" data-word="อัลบั้มปลา|Fish Albums"></button><button id="draft">＋ สร้างงาน</button></div>
+<div class="offerHead"><strong>THAI QIAN HU &nbsp; / &nbsp; V3.3.1 · <span>Sales offers</span></strong><button id="album33" data-word="อัลบั้มปลา|Fish Albums"></button><button id="draft">＋ สร้างงาน</button></div>
 <div id="counts"></div>
 <div class="fields"><input id="custName" placeholder="ชื่อลูกค้า เช่น GAC"><button id="addCust">เพิ่มลูกค้า</button><button id="reloadJobs">อัปเดต</button></div>
 <datalist id="customers"></datalist>
@@ -173,7 +188,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 <dialog id="offers" style="width:min(950px,96vw)">
 <div class="offerHead"><strong>Individual fish offers</strong><div class="toggleLang"><button type="button" data-lang="th">ไทย</button><button type="button" data-lang="en">English</button></div><button id="exitDraft">Close</button></div>
 <div id="editDraft">
-<p>THAI QIAN HU &nbsp; / &nbsp; V3.3</p>
+<p>THAI QIAN HU &nbsp; / &nbsp; V3.3.1</p>
 <h2>Prepare an offer</h2>
 <div class="fields"><label>Customer<input list="customers" id="customer" maxlength="60" placeholder="Company or name"></label><label><span data-word="วันที่งาน|Job date"></span><input id="day33" type="date" min="2000-01-01" max="2099-12-31" required></label><label><span data-word="เลขที่งาน|Job reference"></span><input id="jobLabel" readonly placeholder="GAC 28/01/27"></label>
 <label>Market<select id="market"><option value="USD">Export · USD</option><option value="THB">Local · THB</option></select></label>
@@ -226,7 +241,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 
 <dialog id="albums33"><fieldset id="controls33">
 <div class="offerHead"><h2 data-word="อัลบั้มปลา|Fish Albums"></h2><button id="close33" data-word="ปิด|Close"></button></div>
-<p data-word="ไฟล์จะเผยแพร่ใน GitHub สาธารณะ • ชื่อไฟล์เป็นรหัสปลา 1 ไฟล์ต่อรหัส สูงสุด 8 MB ต่อไฟล์|Public GitHub • Name each file with its fish code. One file per code, up to 8 MB each."></p>
+<p data-word="ไฟล์จะเผยแพร่ใน GitHub สาธารณะ • เลือกรูปแล้วตั้งรหัสปลาได้ 1 ไฟล์ต่อรหัส สูงสุด 8 MB ต่อไฟล์|Public GitHub • Choose files, then set fish codes. One file per code, up to 8 MB each."></p>
 <div class="bar33"><label for="title33" data-word="ชื่ออัลบั้ม|Album name"></label><input id="title33" maxlength="80" placeholder="BLACK STAR"><button class="go" id="create33" data-word="＋ สร้างอัลบั้ม|＋ Create album"></button></div>
 <div id="alog33" role="status"></div><div id="cards33"></div></fieldset></dialog>
 <script>
@@ -689,8 +704,8 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
    const act=(label,fn)=>bar.append(btn(label,'',()=>work33(async()=>{await fn();await list33();alog.textContent=tr('อัปเดตแล้ว','Updated')})));
    if(active){
     const input=makeEl('input','');input.type='file';input.multiple=true;input.accept='.jpeg,.jpg,.png,.webp,.gif,.avif,.mp4,.webm,.mov,.m4v';
-    const up=btn(tr('เพิ่มรูป / วิดีโอ','Upload files'),'go',()=>work33(()=>upload33(a,[...input.files])));
-    bar.append(input,up);
+    input.onchange=()=>chooseCodes(a,input);
+    bar.append(input);
     if(a.pending.length)act(tr('ส่งต่อไฟล์ค้าง ','Publish pending ')+a.pending.length,()=>edge33('publish',f));
     if(avail.length)bar.append(btn(tr('สร้างงานจากอัลบั้ม','Create offer'),'',async()=>{
      if(rows.some(r=>r.on.checked||r.price.value||r.size.value)&&!confirm(tr('ล้างรายการร่างเดิม?','Discard current draft items?')))return;
@@ -709,6 +724,66 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
    }};
    box.append(details);cards.append(box)
   }
+ }
+ function chooseCodes(a,input){
+  const files=[...input.files];input.value='';
+  if(!files.length||working)return;
+  const dlg=makeEl('dialog',''),urls=[],items=[];
+  dlg.id='codes331';document.body.append(dlg);
+  dlg.onclose=()=>{urls.forEach(u=>URL.revokeObjectURL(u));dlg.remove()};
+  modal.addEventListener('close',()=>dlg.close(),{once:true,signal:(()=>{const ac=new AbortController();dlg.addEventListener('close',()=>ac.abort());return ac.signal})()});
+  const head=makeEl('div',''),list=makeEl('div',''),foot=makeEl('div',''),status=makeEl('small','');
+  head.className='codeHead';foot.className='codeFoot';
+  head.append(makeEl('b',tr('ตั้งรหัสปลาก่อนอัปโหลด','Set fish codes')),makeEl('small',albumLabel(a.folder)),makeEl('small',tr('กรอกรหัสอย่างเดียว เช่น RH01 ระบบเก็บนามสกุลเดิม','Enter a code only, e.g. RH01. The file extension stays the same.')));
+  const series=makeEl('input','');series.placeholder=tr('รหัสเริ่มต้น เช่น RH01','First code e.g. RH01');series.maxLength=80;
+  const tools=makeEl('div','');tools.className='bar33';
+  const seq=btn(tr('ใส่เลขเรียง','Number files'),'',()=>{
+   const match=series.value.trim().match(/^(.*?)([0-9]+)$/);
+   if(!match||match[2].length>12||!/^[a-z0-9][a-z0-9 _-]{0,79}$/i.test(series.value.trim()))return status.textContent=tr('ใส่รหัสที่ลงท้ายด้วยตัวเลข 1–12 หลัก เช่น RH01','Use 1–12 trailing digits, e.g. RH01');
+   if(items.some(x=>x.field.value)&&!confirm(tr('แทนรหัสทุกรูปตามลำดับที่เห็น?','Replace codes in the order shown?')))return;
+   items.forEach(({field},i)=>field.value=match[1]+String(Number(match[2])+i).padStart(match[2].length,'0'));validate()
+  });
+  tools.append(series,seq);if(files.length>1)head.append(tools);
+  const used=new Set([...a.files,...a.pending].map(n=>norm(n.replace(/\.[^.]+$/,''))));
+  const busyCodes=new Set(data.busy);
+  function validate(){
+   const keys=items.map(x=>norm(x.field.value)),seen=new Set(),dup=new Set();
+   for(const key of keys){if(seen.has(key))dup.add(key);seen.add(key)}
+   let bad=0;
+   items.forEach(({file,field,msg,ext},i)=>{
+    const c=field.value.trim(),k=keys[i];
+    const err=!/^\.(jpe?g|png|webp|gif|avif|mp4|mov|webm|m4v)$/i.test(ext)?tr('ชนิดไฟล์ไม่รองรับ','Unsupported file type'):
+     file.size>8388608?tr('เกิน 8 MB','Over 8 MB'):!c?tr('กรอกรหัสปลา','Enter fish code'):
+     !/^[a-z0-9][a-z0-9 _-]{0,79}$/i.test(c)?tr('ใช้ A–Z, 0–9, ช่องว่าง, _ หรือ - เริ่มด้วยอักษรหรือตัวเลข','Start with a letter or digit. Use A–Z, 0–9, spaces, _ or -'):
+     dup.has(k)?tr('รหัสซ้ำในชุดนี้','Duplicate in selection'):used.has(k)?tr('มีรหัสนี้ในอัลบั้มแล้ว','Already in album'):busyCodes.has(k)?tr('ติดงานอยู่','Locked in another job'):'';
+    if(err)bad++;field.setAttribute('aria-invalid',String(!!err));msg.textContent=err||c+ext;msg.className=err?'codeErr':'codeOK'
+   });
+   status.textContent=tr('พร้อม ','Ready ')+(items.length-bad)+' / '+items.length;send.disabled=!!bad||!items.length
+  }
+  const send=btn(tr('อัปโหลด','Upload files'),'go',()=>{
+   validate();if(send.disabled)return;
+   const renamed=items.map(({file,field,ext})=>new File([file],field.value.trim()+ext,{type:file.type,lastModified:file.lastModified}));
+   dlg.close();work33(()=>upload33(a,renamed))
+  });
+  for(const [i,file] of files.entries()){
+   const row=makeEl('div',''),ext=file.name.match(/\.[^.]+$/)?.[0]||'',code=file.name.slice(0,file.name.length-ext.length);
+   row.className='codeRow';
+   const video=/\.(mp4|mov|m4v|webm)$/i.test(ext),pic=makeEl(video?'video':'img','');
+   const url=URL.createObjectURL(file);urls.push(url);
+   if(video){pic.controls=true;pic.playsInline=true;pic.preload='metadata'}else{pic.loading='lazy';pic.alt=file.name}
+   pic.src=url+(video?'#t=0.1':'');
+   const label=makeEl('label',''),field=makeEl('input',''),msg=makeEl('small','');
+   field.placeholder='RH01';field.maxLength=80;field.autocomplete='off';field.spellcheck=false;field.setAttribute('autocapitalize','off');
+   field.value=/^(IMG|DSC|PXL|VID)[-_ ]?\d/i.test(code)?'':code;
+   field.oninput=validate;field.onfocus=()=>field.select();
+   label.append(makeEl('small',(i+1)+' · '+file.name),field,msg);
+   const x={row,field,msg,file,ext};items.push(x);
+   const remove=btn('×','',()=>{items.splice(items.indexOf(x),1);row.remove();URL.revokeObjectURL(url);if(!items.length)dlg.close();else validate()});
+   remove.setAttribute('aria-label',tr('เอาออก ','Remove ')+file.name);
+   row.append(pic,label,remove);list.append(row)
+  }
+  foot.append(btn(tr('ยกเลิก','Cancel'),'',()=>dlg.close()),status,send);
+  dlg.append(head,list,foot);dlg.showModal();validate()
  }
  async function upload33(a,files){
   if(!files.length)throw Error(tr('เลือกไฟล์ก่อน','Choose files first'));
