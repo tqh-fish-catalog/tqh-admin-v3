@@ -189,7 +189,7 @@ function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");setT
 function isSel(f,n){return sel.has(f)&&sel.get(f).has(n)}
 
 /* ---------- โหลดรายชื่อโฟลเดอร์/รูปจาก GitHub ---------- */
-const showBadge=l=>l.title!==l.folder;
+const showBadge=l=>!l.folder.startsWith("tqh33-")&&l.title!==l.folder;
 let mediaBase="";const src=(l,it)=>mediaBase+[l.folder,it.file].map(encodeURIComponent).join("/");
 const lotBy=f=>CATALOG.find(l=>l.folder===f);
 const selCats=new Set();let query="";
@@ -418,7 +418,7 @@ function showOffer(d){
  NAME=d.customer;mediaBase=d.base;MINE.clear();TAKEN.clear();
  const groups=new Map(),fish=Object.create(null);
  for(const x of d.items){
-  if(!groups.has(x.folder))groups.set(x.folder,{folder:x.folder,title:x.folder,color:PALETTE[groups.size%PALETTE.length],items:[]});
+  if(!groups.has(x.folder))groups.set(x.folder,{folder:x.folder,title:x.folder.startsWith("tqh33-")?x.variety:x.folder,color:PALETTE[groups.size%PALETTE.length],items:[]});
   groups.get(x.folder).items.push({file:x.file,n:x.id,video:VID.test(x.file),detail:x.variety+' · '+x.size+' cm'});
   fish[x.id]={price:x.price};
   if(x.state==='reserved'){MINE.add(norm(x.id));TAKEN.add(norm(x.id))}

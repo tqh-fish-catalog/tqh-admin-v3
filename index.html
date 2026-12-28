@@ -130,7 +130,20 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-</head>
+<style>
+#albums33{width:min(900px,95vw);max-height:90dvh;overflow:auto;color:var(--ink);background:var(--surface);border:0;border-radius:18px;padding:18px}
+#albums33 fieldset{min-width:0;padding:0;border:0}
+#alog33{white-space:pre-line;color:var(--accent);max-height:22vh;overflow:auto;position:sticky;top:0;background:var(--surface);z-index:2;overflow-wrap:anywhere}
+.summary33{margin:14px 0;padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);overflow-wrap:anywhere}
+.bar33,#desk #detail .fields{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.bar33 span,.bar33 input{flex:1 1 190px;min-width:0;max-width:100%}
+#detail input[type=checkbox]{width:20px;height:20px;accent-color:#11665f}
+.bar33 button,#album33,#share button{min-height:42px;white-space:normal}
+.bar33 button:disabled{opacity:.45}
+#albums33 summary{cursor:pointer;font-size:13px}
+#jobLabel{background:var(--bg);font-weight:700}
+#recap{max-height:40dvh;overflow:auto}
+</style></head>
 <body>
 <div id="loginView" class="login" hidden>
   <div class="toggleLang"><button type="button" data-lang="th">ไทย</button><button type="button" data-lang="en">English</button></div><h2>Admin login</h2>
@@ -144,14 +157,14 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   <header><h1>Reservations</h1><div class="toggleLang"><button type="button" data-lang="th">ไทย</button><button type="button" data-lang="en">English</button></div><span id="who"></span><button id="bell" aria-label="Notifications">🔔<span class="bdg" id="bn" hidden>0</span></button><button id="oc">Org Codes</button><button id="refresh">Refresh</button><button id="logout">Log out</button></header>
   <div class="wrap">
     <section id="desk">
-<div class="offerHead"><strong>THAI QIAN HU &nbsp; / &nbsp; <span>Sales offers</span></strong><button id="draft">＋ สร้างงาน</button></div>
+<div class="offerHead"><strong>THAI QIAN HU &nbsp; / &nbsp; V3.3 · <span>Sales offers</span></strong><button id="album33" data-word="อัลบั้มปลา|Fish Albums"></button><button id="draft">＋ สร้างงาน</button></div>
 <div id="counts"></div>
 <div class="fields"><input id="custName" placeholder="ชื่อลูกค้า เช่น GAC"><button id="addCust">เพิ่มลูกค้า</button><button id="reloadJobs">อัปเดต</button></div>
 <datalist id="customers"></datalist>
 <div class="fields"><input id="jq" placeholder="ค้นหาเลขที่งานหรือลูกค้า"><select id="jfilter"><option value="open">กำลังเปิดงาน</option><option value="closed">ประวัติปิดงาน</option><option value="all">ทุกงาน</option></select></div>
 <div id="joblist"></div>
 <p id="notice" role="status"></p>
-<div id="share" hidden><label>ลิงก์ส่วนตัว • คัดลอกเก็บไว้ ปิดหน้านี้แล้วต้องออกลิงก์ใหม่<input id="url3" readonly></label><button id="copy3">คัดลอกลิงก์</button></div>
+<div id="share" hidden><label>ลิงก์ส่วนตัว • คัดลอกเก็บไว้ ปิดหน้านี้แล้วต้องออกลิงก์ใหม่<input id="url3" readonly></label><button id="msg33" data-word="คัดลอกข้อความ|Copy message"></button> <button id="send33" data-word="แชร์|Share"></button> <button id="copy3">คัดลอกลิงก์</button></div>
 <div id="detail"></div>
 </section>
 <div class="offerHead"><h3>Reservations</h3></div>
@@ -160,16 +173,16 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 <dialog id="offers" style="width:min(950px,96vw)">
 <div class="offerHead"><strong>Individual fish offers</strong><div class="toggleLang"><button type="button" data-lang="th">ไทย</button><button type="button" data-lang="en">English</button></div><button id="exitDraft">Close</button></div>
 <div id="editDraft">
-<p>THAI QIAN HU &nbsp; / &nbsp; V3.2</p>
+<p>THAI QIAN HU &nbsp; / &nbsp; V3.3</p>
 <h2>Prepare an offer</h2>
-<div class="fields"><label>เลขที่งาน (กรอกเอง)<input id="jobLabel" maxlength="90" placeholder="GAC 28/01/27"></label><label>Customer<input list="customers" id="customer" maxlength="60" placeholder="Company or name"></label>
+<div class="fields"><label>Customer<input list="customers" id="customer" maxlength="60" placeholder="Company or name"></label><label><span data-word="วันที่งาน|Job date"></span><input id="day33" type="date" min="2000-01-01" max="2099-12-31" required></label><label><span data-word="เลขที่งาน|Job reference"></span><input id="jobLabel" readonly placeholder="GAC 28/01/27"></label>
 <label>Market<select id="market"><option value="USD">Export · USD</option><option value="THB">Local · THB</option></select></label>
 <label>Find fish<input id="findFish" type="search" placeholder="Fish ID or folder"></label></div>
 <p>Choose fish from thai-qianhu. Confirm availability, ID and size with QT, then check price approval. Changing markets clears prices and approvals.</p>
-<div class="fields"><label><span data-word="รหัสผ่านดูราคาและยอดจองของงานนี้|Partner password for prices and bookings"></span>
+<div class="fields"><label><span data-word="ตั้งรหัสผ่านดูราคาเอง|Set price password"></span>
 <input id="pass32" type="password" autocomplete="new-password" placeholder="8+ ••••••••" maxlength="72"></label>
 <label><span data-word="โฟลเดอร์|Folder"></span><select id="group32"><option value="" data-word="ทุกโฟลเดอร์|All folders"></option></select></label>
-<button id="reload32" data-word="โหลดคลังใหม่|Refresh fish library"></button></div>
+<button id="folder33" data-word="เลือกทั้งโฟลเดอร์|Select whole folder"></button><button id="reload32" data-word="โหลดคลังใหม่|Refresh fish library"></button></div>
 <section id="bulk32">
 <div class="fields"><button id="all32" data-word="เลือกทั้งหมดที่แสดง|Select visible"></button><button id="none32" data-word="เลิกเลือกที่แสดง|Clear visible"></button><strong id="batchCount"></strong></div>
 <div class="fields"><label><span data-word="ขนาด (ซม.)|Size (cm)"></span><input type="text" id="size32" placeholder="4-6"></label>
@@ -211,6 +224,11 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   <div class="drow"><button id="csave" class="pri">Save changes</button><button id="cclose">Close</button></div>
 </div></dialog>
 
+<dialog id="albums33"><fieldset id="controls33">
+<div class="offerHead"><h2 data-word="อัลบั้มปลา|Fish Albums"></h2><button id="close33" data-word="ปิด|Close"></button></div>
+<p data-word="ไฟล์จะเผยแพร่ใน GitHub สาธารณะ • ชื่อไฟล์เป็นรหัสปลา 1 ไฟล์ต่อรหัส สูงสุด 8 MB ต่อไฟล์|Public GitHub • Name each file with its fish code. One file per code, up to 8 MB each."></p>
+<div class="bar33"><label for="title33" data-word="ชื่ออัลบั้ม|Album name"></label><input id="title33" maxlength="80" placeholder="BLACK STAR"><button class="go" id="create33" data-word="＋ สร้างอัลบั้ม|＋ Create album"></button></div>
+<div id="alog33" role="status"></div><div id="cards33"></div></fieldset></dialog>
 <script>
 let lang='th';try{if(localStorage.getItem('tqh_admin_lang')==='en')lang='en'}catch{}
 const tr=(th,en)=>lang==='th'?th:en;
@@ -353,7 +371,7 @@ async function libraryFolders(){
   const tree=await res.json();if(tree.truncated)throw Error();
   for(const item of tree.tree){
    const p=item.path.split('/');
-   if(item.type==='blob'&&p.length===2&&!/^[._]|^(assets|docs|node_modules)$/i.test(p[0])&&/\.(jpg|jpeg|webp|png|avif|gif|mp4|webm|mov|m4v)$/i.test(p[1]))knownFolders.add(p[0])
+   if(item.type==='blob'&&p.length===2&&!p[0].startsWith('tqh33-')&&!/^[._]|^(assets|docs|node_modules)$/i.test(p[0])&&/\.(jpg|jpeg|webp|png|avif|gif|mp4|webm|mov|m4v)$/i.test(p[1]))knownFolders.add(p[0])
   }
   return true
  }catch{return false}finally{clearTimeout(timer)}
@@ -370,13 +388,14 @@ async function openCodes(){
  $("#manual").open=false;$("#cwarn").textContent='';
  cmsg("");$("#clist").textContent=textOf("Loading…");$("#cd").showModal();lockForm(true);
  try{
-  const [saved,online]=await Promise.all([fetchCodeRows(),libraryFolders()]);
+  const [saved,online,albums33]=await Promise.all([fetchCodeRows(),libraryFolders(),sb.rpc("qh33",{op:"albums",p:{}})]);
+  for(const a of albums33.data||[])knownFolders.add(a.title);
   if(generation!==loadingCode)return;
   const map=new Map();
   for(const row of saved){
    const key=norm(row.folder_name);map.set(key,{key,name:row.folder_name,code:row.org_code,orig:row.org_code,id:row.id})
   }
-  for(const name of [...knownFolders,...ROWS.map(x=>x.folder)]){
+  for(const name of [...knownFolders,...ROWS.map(x=>x.folder).filter(x=>!x?.startsWith("tqh33-"))]){
    const key=norm(name);if(key&&!map.has(key))map.set(key,{key,name,code:'',orig:'',id:null})
   }
   CROWS=[...map.values()].sort((a,b)=>nat(a.name,b.name));
@@ -572,7 +591,145 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
  $("#addCust").onclick=()=>safe(async()=>{const customer=$("#custName").value.trim();if(!customer)return;await api('customer',{customer});$("#custName").value='';await refresh();notice(tr('เพิ่มลูกค้าแล้ว • ','Customer added • ')+customer)});
  function share(url,token,job){$("#share").dataset.job=job;$("#url3").value=window.TQH.customer+'offer.html#'+token;$("#share").hidden=false;$("#copy3").textContent=textOf('คัดลอกลิงก์')}
  $("#copy3").onclick=()=>safe(async()=>{await navigator.clipboard.writeText($("#url3").value);$("#copy3").textContent=textOf('คัดลอกแล้ว')});
- function reserve(j,x){
+ const v33=async(op,p={})=>{const {data,error}=await sb.rpc("qh33",{op,p});if(error)throw error;return data};
+ const today=()=>new Date(Date.now()+25200000).toISOString().slice(0,10);
+ const customer33=$("#customer"),day=$("#day33");
+ day.value=today();
+ function label33(){
+  const c=customer33.value.trim().replace(/\s+/g,' ').toUpperCase(),[y,m,d]=day.value.split('-');
+  $("#jobLabel").value=c&&d&&day.validity.valid?c+' '+d+'/'+m+'/'+y.slice(2):'';
+ }
+ customer33.oninput=day.oninput=day.onchange=label33;
+ customer33.onchange=()=>{
+  customer33.value=customer33.value.trim().replace(/\s+/g,' ').toUpperCase();label33();
+  const last=data.jobs.find(j=>j.customer.toUpperCase()===customer33.value);
+  if(last&&last.currency!==market.value&&(!rows.some(r=>r.price.value)||confirm(tr('ใช้สกุลเงินล่าสุดและล้างราคาเดิม?','Use last currency and clear prices?')))){market.value=last.currency;market.onchange()}
+ };
+ const message33=()=>tr('เลือกปลาที่ต้องการแล้วกด My list เพื่อจอง ระบุชื่อผู้จองในช่อง Marking','Please select your fish and open My list to reserve. Enter the buyer name under Marking.')+'\n'+$("#url3").value;
+ $("#msg33").onclick=()=>safe(async()=>{await navigator.clipboard.writeText(message33());notice(tr('คัดลอกข้อความแล้ว','Message copied'))});
+ $("#send33").hidden=!navigator.share;
+ $("#send33").onclick=()=>safe(()=>navigator.share({text:message33()}));
+ function groups33(j,d,panel){
+  const items=d.items,r=items.filter(x=>x.state==='reserved'),free=items.filter(x=>x.state==='offered'),sold=items.filter(x=>x.state==='sold');
+  const box=makeEl('section','');box.className='summary33';
+  box.append(makeEl('b',tr('ทั้งหมด ','Total ')+items.length+' • '+(j.closed?tr('คืนคลัง ','Released ')+(items.length-sold.length):tr('ว่าง ','Available ')+free.length)+' • '+tr('จอง ','Reserved ')+r.length+' • '+tr('ขายแล้ว ','Sold ')+sold.length));
+  const checks=new Map(),picked=()=>items.filter(x=>checks.get(x)?.checked);
+  const total=s=>s.reduce((t,x)=>t+Math.round(100*Number(x.price)),0)/100;
+  const actions=makeEl('div','');actions.className='bar33';
+  const book=btn('','go',()=>reserve(j,picked()));
+  const clear=btn(tr('ล้างที่เลือก','Clear'),'',()=>{for(const c of checks.values())c.checked=false;update()});
+  const sell=btn(tr('ขายที่เลือก','Sell selected'),'go',()=>change('sold',picked()));
+  const cancel=btn(tr('ยกเลิกที่เลือก','Cancel selected'),'no',()=>change('cancel',picked()));
+  function update(){
+   const p=picked(),n=p.length;
+   book.textContent=p[0]?.state==='reserved'?tr('เลือกแล้ว ','Selected ')+n:tr('จองแทน ','Book ')+n+' • '+j.currency+' '+total(p).toFixed(2);
+   book.disabled=!n||p.some(x=>x.state!=='offered');sell.disabled=cancel.disabled=!n||p.some(x=>x.state!=='reserved');
+   for(const [x,c] of checks)c.disabled=n>0&&x.state!==p[0].state;
+  }
+  function change(op,set){
+   if(!set.length||set.some(x=>x.state!=='reserved'))return;
+   const title=op==='sold'?tr('ยืนยันขาย','Confirm sale'):tr('ยกเลิกการจอง ปลายังล็อกในงานนี้','Cancel reservations. Fish remain locked to this job');
+   if(!confirm([title,j.label,set.length+' • '+j.currency+' '+total(set).toFixed(2),set.map(x=>x.marking+' / '+x.code).join(', ')].join('\n')))return;
+   safe(async()=>{await v33(op,{job:j.id,items:set.map(({code,booking})=>({code,booking}))});await refresh();await load()})
+  }
+  if(!j.closed){actions.append(book,sell,cancel,clear);box.append(actions)}
+  const marks=new Map();
+  for(const x of [...r,...sold]){const m=x.marking||'—';if(!marks.has(m))marks.set(m,[]);marks.get(m).push(x)}
+  for(const [m,all] of marks){
+   const set=all.filter(x=>x.state==='reserved'),line=makeEl('div','');line.className='bar33';
+   line.append(makeEl('span','Marking '+m+' • '+tr('จอง ','Pending ')+set.length+' / '+tr('ขายแล้ว ','Sold ')+(all.length-set.length)+' • '+tr('รวม ','Total ')+j.currency+' '+total(all).toFixed(2)));
+   if(set.length)line.append(btn(tr('ขายทั้งกลุ่ม','Sell group'),'go',()=>change('sold',set)),btn(tr('ยกเลิกทั้งกลุ่ม','Cancel group'),'no',()=>change('cancel',set)));
+   box.append(line)
+  }
+  panel.append(box);update();
+  return (x,line)=>{if(j.closed||!['reserved','offered'].includes(x.state))return;
+   const c=makeEl('input','');c.type='checkbox';c.setAttribute('aria-label',x.code);c.onchange=update;checks.set(x,c);line.append(c)}
+ }
+ const modal=$("#albums33"),alog=$("#alog33"),cards=$("#cards33");
+ let albums=[],working=false;
+ const albumName=f=>albums.find(a=>a.folder===f)?.title||f;
+ const albumLabel=f=>{const a=albums.find(a=>a.folder===f);return a?a.title+' · '+new Date(a.created).toLocaleDateString('en-GB')+' · '+f.slice(-5):f};
+ async function edge33(op,folder,file){
+  const params=new URLSearchParams({op,folder});if(file)params.set('name',file.name);
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session)throw Error('Please sign in');
+  const response=await fetch(SUPABASE_URL.replace(/\/$/,'')+'/functions/v1/manage-albums?'+params,{
+   method:'POST',headers:{Authorization:'Bearer '+session.access_token,apikey:SUPABASE_PUBLISHABLE_KEY,'Content-Type':'application/octet-stream'},
+   body:file||null,signal:AbortSignal.timeout(90000)
+  });
+  const data=await response.json();
+  if(!response.ok)throw Error(data.error||data.message||'Check manage-albums');
+  if(!data?.ok)throw Error('Check manage-albums')
+ }
+ async function work33(fn){
+  if(working)return;working=true;alog.textContent='…';$("#controls33").disabled=true;
+  try{await fn()}catch(e){alog.textContent=e.message||'Error'}finally{working=false;$("#controls33").disabled=false}
+ }
+ modal.oncancel=e=>{if(working)e.preventDefault()};
+ $("#album33").onclick=()=>{modal.showModal();work33(async()=>{await refresh();await list33();alog.textContent=''})};
+ $("#close33").onclick=()=>modal.close();
+ $("#create33").onclick=()=>work33(async()=>{
+  const title=$("#title33").value.trim();if(!title)throw Error(tr('กรอกชื่ออัลบั้ม','Enter album name'));
+  await v33('create',{title});$("#title33").value='';await list33();alog.textContent=tr('สร้างแล้ว เลือกไฟล์ด้านล่าง','Created. Select files below')
+ });
+ async function list33(){
+  const next=await v33('albums');
+  if(loaded&&JSON.stringify(next)!==JSON.stringify(albums)){
+    if(!rows.some(r=>r.on.checked||r.price.value||r.size.value)){loaded=false;rows=[];stock.replaceChildren()}
+    else note(tr('อัลบั้มเปลี่ยนแล้ว โหลดคลังใหม่เพื่อดูข้อมูลล่าสุด','Albums changed. Reload fish library to update your draft.'))
+  }
+  albums=next;cards.replaceChildren();
+  if(!albums.length)cards.textContent=tr('สร้างอัลบั้มแรกด้านบน โฟลเดอร์เดิมเลือกได้ที่สร้างงาน','Create your first album above. Legacy folders remain in New offer.');
+  for(const a of albums){
+   const f=a.folder,active=a.state==='active',box=makeEl('section',''),bar=makeEl('div','');
+   const locked=n=>data.busy.includes(norm(n.replace(/\.[^.]+$/,'')));
+   const avail=a.files.filter(n=>!a.sold.includes(n)&&!locked(n));
+   box.className='summary33';bar.className='bar33';
+   box.append(makeEl('strong',albumLabel(f)),makeEl('p',(active?'':a.state+' • ')+tr('ทั้งหมด ','Total ')+a.files.length+tr(' • พร้อม ',' • Available ')+(active?avail.length:0)+tr(' • ติดงาน ',' • Locked ')+a.files.filter(n=>locked(n)&&!a.sold.includes(n)).length+tr(' • ขายแล้ว ',' • Sold ')+a.sold.length),bar);
+   const act=(label,fn)=>bar.append(btn(label,'',()=>work33(async()=>{await fn();await list33();alog.textContent=tr('อัปเดตแล้ว','Updated')})));
+   if(active){
+    const input=makeEl('input','');input.type='file';input.multiple=true;input.accept='.jpeg,.jpg,.png,.webp,.gif,.avif,.mp4,.webm,.mov,.m4v';
+    const up=btn(tr('เพิ่มรูป / วิดีโอ','Upload files'),'go',()=>work33(()=>upload33(a,[...input.files])));
+    bar.append(input,up);
+    if(a.pending.length)act(tr('ส่งต่อไฟล์ค้าง ','Publish pending ')+a.pending.length,()=>edge33('publish',f));
+    if(avail.length)bar.append(btn(tr('สร้างงานจากอัลบั้ม','Create offer'),'',async()=>{
+     if(rows.some(r=>r.on.checked||r.price.value||r.size.value)&&!confirm(tr('ล้างรายการร่างเดิม?','Discard current draft items?')))return;
+     modal.close();stock.replaceChildren();rows=[];loaded=false;$("#findFish").value='';await $("#draft").onclick();
+     if(loaded&&rows.some(r=>r.folder===f)){$("#group32").value=f;filter();$("#all32").click()}
+    }));
+    act(tr('เปลี่ยนชื่อ','Rename'),async()=>{const title=prompt(tr('ชื่ออัลบั้ม','Album title'),a.title)?.trim();if(title)await v33('rename',{folder:f,title})});
+    act(tr('เก็บเข้าคลัง','Archive'),async()=>{if(confirm(tr('ซ่อนจากรายการเสนอขาย?','Hide from new offers?')))await v33('archive',{folder:f})});
+   }else{
+    if(a.state==='archived')act(tr('คืนอัลบั้ม','Restore'),()=>v33('restore',{folder:f}));
+    if(!a.used)act(tr('ลบอัลบั้ม','Delete album'),async()=>{if(prompt(tr('ลบไฟล์จาก GitHub พิมพ์ชื่อเพื่อยืนยัน ','Remove files from GitHub. Type the title ')+a.title)===a.title)await edge33('delete',f)});
+   }
+   const details=makeEl('details','');details.append(makeEl('summary',tr('ดูไฟล์','View files')+' • '+f));
+   details.ontoggle=()=>{if(details.open&&details.childElementCount===1)for(const file of a.files){
+    const line=makeEl('div','');line.className='bar33';line.append(thumb({base_url:base,folder:f,file}),makeEl('span',file+' • '+(a.sold.includes(file)?statusName('sold'):locked(file)?tr('ล็อก','Locked'):tr('ว่าง','Free'))));details.append(line)
+   }};
+   box.append(details);cards.append(box)
+  }
+ }
+ async function upload33(a,files){
+  if(!files.length)throw Error(tr('เลือกไฟล์ก่อน','Choose files first'));
+  const seen=new Set([...a.pending,...a.files].map(n=>norm(n.replace(/\.[^.]+$/,'')))),bad=[],retry=[];
+  let i=0,ok=0;
+  for(const file of files){
+   const n=file.name,k=norm(n.replace(/\.[^.]+$/,''));
+   alog.textContent=(++i)+' / '+files.length+' • '+Math.round(i/files.length*100)+'% • '+n;
+   if(!/^[a-z0-9][a-z0-9 _-]{0,79}\.(png|jpe?g|gif|avif|webp|mp4|mov|webm|m4v)$/i.test(n)||file.size>8388608||seen.has(k)||data.busy.includes(k)){bad.push(n+tr(' • ตรวจชื่อ ขนาด หรือรหัสซ้ำ/ล็อก',' • Check name, size or duplicate/locked code'));continue}
+   try{await edge33('upload',a.folder,file);seen.add(k);ok++}catch(e){bad.push(n+' • '+e.message);retry.push(file);if(/GitHub (403|429)/.test(e.message)){retry.push(...files.slice(i));break}}
+  }
+  let delayed='';
+  if(ok||a.pending.length)try{await edge33('publish',a.folder)}catch(e){delayed=tr('ไฟล์ค้าง กดส่งต่ออีกครั้ง • ','Pending. Retry publish • ')+e.message}
+  await list33();
+  alog.textContent=[tr('รับไฟล์แล้ว ','Accepted ')+ok+' / '+files.length,delayed||tr('รอ GitHub Pages แล้วตรวจรูปในตัวอย่างก่อนส่ง','Wait for Pages and check preview before sharing'),...bad].join('\n');
+  if(retry.length)alog.append(btn(tr('ลองใหม่เฉพาะไฟล์ที่ส่งไม่ผ่าน','Retry failed only'),'',()=>work33(()=>upload33(albums.find(x=>x.folder===a.folder),retry))))
+ }
+
+ function reserve(j,one){
+  const set=Array.isArray(one)?one:[one],x={code:set.map(x=>x.code).join(', '),price:(set.reduce((s,x)=>s+Math.round(100*Number(x.price)),0)/100).toFixed(2)};
+  if(!set.length||set.some(x=>x.state!=='offered'))return;
   const mark=$("#mark32");mark.value='';mark.oninput=()=>mark.setCustomValidity('');
   let stage=0;const dialog=$("#confirm3");
   function screen(){
@@ -587,7 +744,7 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
    if(!mark.value.trim()){mark.setCustomValidity(tr('กรอก Marking','Enter Marking'));mark.reportValidity();return}
    if(stage<2){stage++;screen();return}
    dialog.close();safe(async()=>{
-    const {error}=await sb.rpc('qh3_offer',{p_marking:mark.value.trim(),p_password:null,p_job:j.id,p_codes:[x.code],p_token:null});if(error)throw error;
+    const {error}=await sb.rpc('qh3_offer',{p_marking:mark.value.trim(),p_password:null,p_job:j.id,p_codes:set.map(x=>x.code),p_token:null});if(error)throw error;
     await refresh();await load();notice(tr('จองแล้ว • ','Reserved • ')+x.code)
    })
   };screen();dialog.showModal()
@@ -597,7 +754,7 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
   current=id;const j=data.jobs.find(a=>a.id===id);if(!j)return;
   if(j.closed){$("#share").hidden=true;$("#url3").value=""}
   $("#detail").replaceChildren();
-  const d=local?cached.d:await api('detail',{job:id});if(id!==current)return;cached={id,d};d.items.forEach(x=>knownFolders.add(x.folder));
+  const d=local?cached.d:await api('detail',{job:id});if(id!==current)return;cached={id,d};d.items.forEach(x=>knownFolders.add(x.folder.startsWith("tqh33-")?x.variety:x.folder));
   const panel=$("#detail"),pending=d.items.filter(x=>x.state==='reserved');
   panel.replaceChildren(makeEl('h3',j.label+' · '+j.customer+' / '+(j.closed?textOf('ปิดแล้ว'):tr('ค้างจอง ','Pending ')+pending.length+tr(' ตัว',''))));
   const actions=makeEl('div','');actions.className='fields';panel.append(actions);
@@ -605,7 +762,7 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
    if(!window.XLSX)throw Error(textOf('Excel library unavailable'));
    const wb=XLSX.utils.book_new();
    const codes=await fetchCodes(),latest=await api('detail',{job:id});
-   XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(latest.items.map(x=>({"Org Code":codes.get(norm(x.folder))||"",Job:j.label,Customer:j.customer,Marking:x.marking||"",Code:x.code,Variety:x.variety,Folder:x.folder,File:x.file,Size:cm(x),Price:x.price,Currency:j.currency,Status:x.state,Opened:j.opened,Closed:j.closed||''}))),"Fish");
+   XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(latest.items.map(x=>({"Org Code":codes.get(norm(x.folder.startsWith("tqh33-")?x.variety:x.folder))||"",Job:j.label,Customer:j.customer,Marking:x.marking||"",Code:x.code,Variety:x.variety,Folder:x.folder,File:x.file,Size:cm(x),Price:x.price,Currency:j.currency,Status:x.state,Opened:j.opened,Closed:j.closed||''}))),"Fish");
    const marked=latest.items.filter(x=>['sold','reserved'].includes(x.state)).sort((a,b)=>nat(a.marking||'',b.marking||'')||nat(a.code,b.code));
    if(marked.length)XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(marked.map(x=>({Job:j.label,Customer:j.customer,Marking:x.marking||'',Code:x.code,Folder:x.folder,Size:cm(x),Price:x.price,Currency:j.currency,Status:x.state}))),"Marking");
    XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(latest.events),"History");XLSX.writeFile(wb,j.label.replace(/[^a-zA-Z0-9_-]/g,'_')+'.xlsx')
@@ -626,9 +783,10 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
     await api('close',{job:id});$("#share").hidden=true;$("#url3").value='';await refresh();notice(textOf('ปิดงานแล้ว'))
    })))
   }
+  const check33=groups33(j,d,panel);
   for(const x of d.items){
    const line=makeEl('div','');line.className='fishLine';
-   const media=thumb({base_url:j.base,folder:x.folder,file:x.file});if(media)line.append(media);
+   check33(x,line);const media=thumb({base_url:j.base,folder:x.folder,file:x.file});if(media)line.append(media);
    line.append(makeEl('span',[x.code,x.variety,cm(x)+' cm',j.currency+' '+x.price,statusName(x.state),x.marking&&"Marking "+x.marking].filter(Boolean).join(' · ')));
    if(!j.closed&&x.state==='offered')line.append(btn(textOf('จองแทน'),'go',()=>reserve(j,x)));
    if(!j.closed&&x.state==='reserved')for(const [op,title] of [['sold',textOf('ขายแล้ว')],['cancel',textOf('ยกเลิกจอง')]])
@@ -659,6 +817,10 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
  const batch=()=>visible().filter(r=>r.on.checked);
  const resetBatch=()=>{$("#size32").value=$("#price32").value="";$("#qt32").checked=$("#approve32").checked=false};
  $("#group32").onchange=filter;
+ $("#folder33").onclick=()=>{
+   if(!$("#group32").value)return note(tr("เลือกโฟลเดอร์ก่อน","Choose a folder first"));
+   $("#findFish").value='';filter();$("#all32").click();note(albumLabel($("#group32").value)+' • '+batch().length)
+ };
  $("#all32").onclick=()=>{visible().forEach(r=>r.on.checked=true);count()};
  $("#none32").onclick=()=>{visible().forEach(r=>r.on.checked=false);count()};
  $("#apply32").onclick=()=>{
@@ -685,7 +847,7 @@ function count(){
  }
  function filter(){
    resetBatch();const q=$("#findFish").value.trim().toLowerCase();
-   for(const r of rows)r.line.hidden=!((!$("#group32").value||$("#group32").value===r.folder)&&(r.id+" "+r.folder).toLowerCase().includes(q));count();
+   for(const r of rows)r.line.hidden=!((!$("#group32").value||$("#group32").value===r.folder)&&(r.id+" "+r.folder+" "+r.variety).toLowerCase().includes(q));count();
  }
  function make(folder,file){
    const id=file.replace(/\.[^.]+$/,""),line=document.createElement("div");
@@ -696,27 +858,27 @@ function count(){
      else{input.min="0.01";input.step="0.01";label.append(title,input)}
      line.append(label);return input
    }
-   const on=field(id+" · "+folder,"checkbox"),size=field(textOf("Size (cm)"),"text"),price=field(textOf("Price"),"number"),qt=field(textOf("QT verified"),"checkbox"),approved=field(textOf("Approved"),"checkbox");
+   const on=field(id+" · "+albumLabel(folder),"checkbox"),size=field(textOf("Size (cm)"),"text"),price=field(textOf("Price"),"number"),qt=field(textOf("QT verified"),"checkbox"),approved=field(textOf("Approved"),"checkbox");
    size.placeholder="4-6";size.oninput=()=>qt.checked=false;price.oninput=()=>approved.checked=false;
    for(const [input,k] of [[size,'Size (cm)'],[price,'Price'],[qt,'QT verified'],[approved,'Approved']])input.dataset.caption=k;
    const badge=makeEl('b','');line.firstChild.append(badge);
    line.append(thumb({base_url:base,folder,file}));
-   knownFolders.add(folder);stock.append(line);rows.push({badge,id,folder,file,line,on,size,price,qt,approved,variety:folder});
+   knownFolders.add(albumName(folder));stock.append(line);rows.push({badge,id,folder,file,line,on,size,price,qt,approved,variety:albumName(folder)});
  }
  $("#draft").onclick=async()=>{
    if(!panel.open)panel.showModal();note(textOf('ตรวจสถานะล่าสุด…'));
-   try{await refresh()}catch(e){note(e.message);return}if(loaded){note(textOf('ตรวจรหัสแล้ว'));return}
+   try{await refresh();albums=await v33('albums')}catch(e){note(e.message);return}if(loaded){note(tr("ตรวจรหัสแล้ว • หากมีการเปลี่ยนแปลงอัลบั้ม ให้โหลดคลังใหม่","Codes checked. Reload library if albums changed."));return}
    note(textOf("Loading media from thai-qianhu…"));
    try{
-     const res=await fetch("https://api.github.com/repos/"+repo+"/git/trees/HEAD?recursive=1");
-     if(!res.ok)throw Error();
-     const j=await res.json();if(j.truncated)throw Error();
+     const res=await fetch("https://api.github.com/repos/"+repo+"/git/trees/HEAD?recursive=1",{cache:"no-cache"}).catch(()=>null);
+     const j=res?.ok?await res.json():{tree:[]};if(j.truncated)j.tree=[];
      if($("#appView").hidden||loaded)return;
+     for(const a of albums)if(a.state==='active')for(const n of a.files)if(!a.sold.includes(n))make(a.folder,n);
      for(const t of j.tree){
        const p=t.path.split("/");
-       if(t.type==="blob"&&p.length===2&&!/^[._]|^(assets|docs|node_modules)$/i.test(p[0])&&/\.(jpg|jpeg|webp|png|avif|gif|mp4|webm|mov|m4v)$/i.test(p[1]))make(...p)
+       if(t.type==="blob"&&p.length===2&&!p[0].startsWith('tqh33-')&&!/^[._]|^(assets|docs|node_modules)$/i.test(p[0])&&/\.(jpg|jpeg|webp|png|avif|gif|mp4|webm|mov|m4v)$/i.test(p[1]))make(...p)
      }
-     $("#group32").length=1;for(const f of new Set(rows.map(r=>r.folder)))$("#group32").add(new Option(f,f));loaded=!!rows.length;filter();busy();note(loaded?rows.length+tr(' ไฟล์ • เลือกหนึ่งไฟล์ต่อหนึ่งรหัส',' media files · Choose one file per Fish ID.'):textOf("No media in category folders."));
+     $("#group32").length=1;for(const f of new Set(rows.map(r=>r.folder)))$("#group32").add(new Option(albumLabel(f),f));loaded=!!rows.length;filter();busy();if(!res?.ok||j.truncated)return note(tr("อ่านโฟลเดอร์เก่าไม่ได้ แสดงเฉพาะอัลบั้มใหม่","Legacy folders unavailable. Showing managed albums only."));note(loaded?rows.length+tr(' ไฟล์ • เลือกหนึ่งไฟล์ต่อหนึ่งรหัส',' media files · Choose one file per Fish ID.'):textOf("No media in category folders."));
    }catch{note(textOf("Could not load the full GitHub catalog. Close and reopen to retry."))}
  };
  $("#findFish").oninput=filter;stock.onchange=()=>{resetBatch();count()};
@@ -737,13 +899,13 @@ function count(){
      const updates=new Map();
      for(const [id,name,v,size,price,c,,,,qt,ok] of data){
        if(!size&&!price)continue;
-       const hits=rows.filter(r=>r.id===id&&r.file===name);
+       let hits=rows.filter(r=>r.id===id&&r.file===name);if(hits.length>1)hits=hits.filter(r=>r.variety===v);
        if(hits.length!==1||hits[0].on.disabled||updates.has(hits[0])||c!==market.value||(!sizeOK(size)||!(+price>0)))throw Error();
        updates.set(hits[0],{size,price,qt,ok,v})
      }
      if(!updates.size)throw Error();
      rows.forEach(r=>r.on.checked=false);
-     updates.forEach((x,r)=>{r.on.checked=true;r.size.value=x.size;r.price.value=x.price;r.qt.checked=yes(x.qt);r.approved.checked=yes(x.ok);r.variety=x.v||r.folder});
+     updates.forEach((x,r)=>{r.on.checked=true;r.size.value=x.size;r.price.value=x.price;r.qt.checked=yes(x.qt);r.approved.checked=yes(x.ok);r.variety=r.folder.startsWith("tqh33-")?albumName(r.folder):x.v||r.folder});
      count();note(tr('นำเข้าแล้ว ','Imported ')+updates.size+tr(' รายการ ข้อมูลภายในยังอยู่ใน Excel',' rows. Internal registration fields remain in Excel.'))
    }catch{note(textOf("Check draft template, file names, duplicate IDs, sizes, prices and currency. Use Yes for confirmed checks."))}
  };
@@ -752,7 +914,8 @@ function count(){
    if(key)sessionStorage.removeItem(key);key=""
  }
  let draft=null;$("#see").onclick=()=>{
-   const label=$("#jobLabel").value.trim();if(!label)return note(textOf("กรอกเลขที่งานเองก่อน"));const customer=$("#customer").value.trim(),picked=rows.filter(r=>r.on.checked);
+   label33();const label=$("#jobLabel").value.trim();if(!label)return note(tr('กรอกลูกค้าและวันที่','Enter customer and date'));
+   if(data.jobs.some(x=>x.label.toUpperCase()===label))return note(tr('เลขที่งานซ้ำ • ','Job exists • ')+label);const customer=$("#customer").value.trim().replace(/\s+/g," ").toUpperCase(),picked=rows.filter(r=>r.on.checked);
    if(picked.length>500||picked.some(r=>!/^[A-Za-z0-9][A-Za-z0-9 _-]{0,79}$/.test(r.id)))return note(textOf("เลือกไม่เกิน 500 ตัว รหัสต้องเริ่มด้วยตัวเลขหรือตัวอักษรอังกฤษ ใช้ช่องว่าง _ และ - ได้"));
    if(!customer||!picked.length)return note(textOf("Enter a customer and select at least one fish."));
    const bad=picked.map(r=>[r.id,[!sizeOK(r.size.value)&&tr('ขนาด','Size'),(!(+r.price.value>0)||!r.price.validity.valid)&&tr('ราคา','Price'),!r.qt.checked&&'QT',!r.approved.checked&&tr('อนุมัติราคา','Approval')].filter(Boolean)]).filter(x=>x[1].length);
@@ -773,7 +936,7 @@ function count(){
    try{
     const r=await api('publish',{...d,password:$('#pass32').value});
     if($("#appView").hidden)return;
-    panel.close();back();resetBatch();$("#pass32").value=$("#findFish").value="";$("#jobLabel").value=$("#customer").value='';
+    panel.close();back();resetBatch();$("#pass32").value=$("#findFish").value="";$("#jobLabel").value=$("#customer").value='';day.value=today();
     stock.replaceChildren();rows=[];loaded=false;
     current=r.id;$("#jfilter").value="open";$("#jq").value="";share(base,r.token,r.id);await safe(refresh)
    }catch(e){$("#pubErr").textContent=e.code==='23505'?textOf('เลขที่งานหรือรหัสซ้ำ'):localMessage(e.message)}
@@ -795,7 +958,7 @@ function count(){
     if(panel.open&&loaded)note(tr('ไฟล์สื่อทั้งหมด • ','Media files • ')+rows.length)
    }
  });
- $("#logout").addEventListener("click",()=>{epoch++;current=null;panel.close();$("#confirm3").close();$("#share").hidden=true;$("#url3").value=""},{once:true});
+ $("#logout").addEventListener("click",()=>{epoch++;current=null;modal.close();panel.close();$("#confirm3").close();$("#share").hidden=true;$("#url3").value=""},{once:true});
 })();
 
 enter();
