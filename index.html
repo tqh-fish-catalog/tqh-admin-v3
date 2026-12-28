@@ -121,6 +121,12 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 #manual summary{cursor:pointer;padding:6px 0;color:var(--accent);font-size:14px}
 #cd .dl{max-height:90dvh;overflow:auto}#cwarn{color:var(--muted)}#cwarn:empty{display:none}
 @media(max-width:520px){#cd .cadd input[type=search]{flex-basis:100%}#cd .cr .fn{font-size:12px}}
+#bulk32{padding:12px;background:var(--bg);border-radius:12px;margin:10px 0}
+#bulk32 .fields label{flex:1 1 100px}#bulk32 .fields{margin:6px 0}
+#apply32,#pwSave{background:#106658;color:#fff}#offers #stock{max-height:37vh}
+#offers #feedback{white-space:pre-line;overflow-wrap:anywhere}#detail .fields{flex-wrap:wrap}
+#offers details summary{cursor:pointer;padding:8px 0}#pwDialog{width:min(440px,94vw);padding:18px}
+#pwDialog input,#mark32{margin:10px 0}#offers .fishLine:has(input:checked){background:var(--bg)}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -149,18 +155,30 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 <div id="detail"></div>
 </section>
 <div class="offerHead"><h3>Reservations</h3></div>
-<dialog id="confirm3"><b id="stage"></b><h3 id="question"></h3><p id="recap"></p><div class="offerHead"><button id="quit3">ยกเลิก</button><button class="pri" id="yes3"></button></div></dialog>
+<dialog id="pwDialog"><h3 id="pwJob"></h3><label><span data-word="ตั้งรหัสผ่านใหม่สำหรับงานนี้|Set a new partner password"></span><input id="pwNew" type="password" autocomplete="new-password" placeholder="8+ ••••••••"></label><p id="pwMsg"></p><div class="offerHead"><button id="pwClose" data-word="ยกเลิก|Cancel"></button><button id="pwSave" data-word="บันทึก|Save"></button></div></dialog>
+<dialog id="confirm3" ><b id="stage"></b><h3 id="question"></h3><label id="markLabel">Marking *<input id="mark32" maxlength="60" autocomplete="off" placeholder="FF"></label><p id="recap"></p><div class="offerHead"><button id="quit3">ยกเลิก</button><button class="pri" id="yes3"></button></div></dialog>
 <dialog id="offers" style="width:min(950px,96vw)">
 <div class="offerHead"><strong>Individual fish offers</strong><div class="toggleLang"><button type="button" data-lang="th">ไทย</button><button type="button" data-lang="en">English</button></div><button id="exitDraft">Close</button></div>
 <div id="editDraft">
-<p>THAI QIAN HU &nbsp; / &nbsp; V3.1.1</p>
+<p>THAI QIAN HU &nbsp; / &nbsp; V3.2</p>
 <h2>Prepare an offer</h2>
 <div class="fields"><label>เลขที่งาน (กรอกเอง)<input id="jobLabel" maxlength="90" placeholder="GAC 28/01/27"></label><label>Customer<input list="customers" id="customer" maxlength="60" placeholder="Company or name"></label>
 <label>Market<select id="market"><option value="USD">Export · USD</option><option value="THB">Local · THB</option></select></label>
 <label>Find fish<input id="findFish" type="search" placeholder="Fish ID or folder"></label></div>
 <p>Choose fish from thai-qianhu. Confirm availability, ID and size with QT, then check price approval. Changing markets clears prices and approvals.</p>
-<div class="fields"><button id="blank">Excel template</button><label>Import completed template<input type="file" id="sheet" accept=".xlsx"></label></div>
-<p id="feedback" role="status"></p>
+<div class="fields"><label><span data-word="รหัสผ่านดูราคาและยอดจองของงานนี้|Partner password for prices and bookings"></span>
+<input id="pass32" type="password" autocomplete="new-password" placeholder="8+ ••••••••" maxlength="72"></label>
+<label><span data-word="โฟลเดอร์|Folder"></span><select id="group32"><option value="" data-word="ทุกโฟลเดอร์|All folders"></option></select></label>
+<button id="reload32" data-word="โหลดคลังใหม่|Refresh fish library"></button></div>
+<section id="bulk32">
+<div class="fields"><button id="all32" data-word="เลือกทั้งหมดที่แสดง|Select visible"></button><button id="none32" data-word="เลิกเลือกที่แสดง|Clear visible"></button><strong id="batchCount"></strong></div>
+<div class="fields"><label><span data-word="ขนาด (ซม.)|Size (cm)"></span><input type="text" id="size32" placeholder="4-6"></label>
+<label><span data-word="ราคา|Price"></span><input id="price32" type="number" min="0.01" step="0.01"></label>
+<label><input id="qt32" type="checkbox"> <span data-word="ยืนยัน QT|Verify QT"></span></label>
+<label><input id="approve32" type="checkbox"> <span data-word="อนุมัติราคา|Approve prices"></span></label>
+<button id="apply32" data-word="ใช้กับตัวที่เลือกและแสดงอยู่|Apply to visible selection"></button></div></section>
+<details id="optional"><summary data-word="Excel • ตัวเลือกเพิ่มเติม ไม่บังคับ|Excel • Optional import"></summary><div class="fields"><button id="blank">Excel template</button><label>Import completed template<input type="file" id="sheet" accept=".xlsx"></label></div>
+</details><p id="feedback" role="status"></p>
 <div id="stock"></div>
 <div class="offerHead"><strong id="picked"></strong><button id="see">Preview offer</button></div>
 <small>ตรวจตัวอย่างก่อนยืนยัน ระบบจะล็อกปลาทั้งหมดเมื่อสร้างลิงก์เท่านั้น</small>
@@ -168,7 +186,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 <iframe id="sample" hidden title="Customer preview" style="border:0;width:100%;height:73vh"></iframe><button hidden id="publish">ยืนยันเปิดงาน ล็อกปลา และสร้างลิงก์</button><p id="pubErr"></p>
 </dialog>
 <div class="bar">
-      <input id="q" type="search" placeholder="Search name or fish code">
+      <input id="q" type="search" placeholder="Customer, code or Marking">
       <select id="fc"></select>
       <select id="fs"><option value="active">Reserved + Sold</option><option value="reserved">Reserved only</option><option value="sold">Sold only</option><option value="cancelled">Cancelled</option><option value="all">All</option></select>
     </div>
@@ -197,7 +215,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 let lang='th';try{if(localStorage.getItem('tqh_admin_lang')==='en')lang='en'}catch{}
 const tr=(th,en)=>lang==='th'?th:en;
 const labels=new Map();
-for(const [en,th] of [["Admin login", "เข้าสู่ระบบพนักงาน"], ["Email", "อีเมล"], ["Password", "รหัสผ่าน"], ["Log in", "เข้าสู่ระบบ"], ["Reservations", "รายการจอง"], ["Org Codes", "รหัสองค์กร"], ["Refresh", "รีเฟรช"], ["Log out", "ออกจากระบบ"], ["＋ New job", "＋ สร้างงาน"], ["Customer name, e.g. GAC", "ชื่อลูกค้า เช่น GAC"], ["Add customer", "เพิ่มลูกค้า"], ["Update", "อัปเดต"], ["Find a job or customer", "ค้นหาเลขที่งานหรือลูกค้า"], ["Open jobs", "กำลังเปิดงาน"], ["Closed jobs", "ประวัติปิดงาน"], ["All jobs", "ทุกงาน"], ["Private link • Copy now. After leaving this page you will need a new link.", "ลิงก์ส่วนตัว • คัดลอกเก็บไว้ ปิดหน้านี้แล้วต้องออกลิงก์ใหม่"], ["Copy link", "คัดลอกลิงก์"], ["Cancel", "ยกเลิก"], ["Individual fish offers", "เสนอขายปลารายตัว"], ["Close", "ปิด"], ["Prepare an offer", "เตรียมข้อเสนอ"], ["Job reference (enter manually)", "เลขที่งาน (กรอกเอง)"], ["Customer", "ลูกค้า"], ["Company or name", "บริษัทหรือชื่อลูกค้า"], ["Market", "ตลาด"], ["Export · USD", "ส่งออก · USD"], ["Local · THB", "ในประเทศ · THB"], ["Find fish", "ค้นหาปลา"], ["Fish ID or folder", "รหัสปลาหรือโฟลเดอร์"], ["Choose fish from thai-qianhu. Confirm availability, ID and size with QT, then check price approval. Changing markets clears prices and approvals.", "เลือกปลา ตรวจรหัส ขนาด และความพร้อมกับฝ่าย QT แล้วตรวจการอนุมัติราคา หากเปลี่ยนตลาด ระบบจะล้างราคาและการอนุมัติ"], ["Excel template", "ดาวน์โหลดแบบฟอร์ม Excel"], ["Import completed template", "นำเข้าแบบฟอร์มที่กรอกแล้ว"], ["Preview offer", "ดูตัวอย่างข้อเสนอ"], ["Review the preview first. Fish are locked only when you create the link.", "ตรวจตัวอย่างก่อนยืนยัน ระบบจะล็อกปลาทั้งหมดเมื่อสร้างลิงก์เท่านั้น"], ["Customer preview", "ตัวอย่างหน้าลูกค้า"], ["Open job, lock fish and create link", "ยืนยันเปิดงาน ล็อกปลา และสร้างลิงก์"], ["Search name or fish code", "ค้นหาชื่อลูกค้าหรือรหัสปลา"], ["Reserved + Sold", "จองและขายแล้ว"], ["Reserved only", "เฉพาะที่จอง"], ["Sold only", "เฉพาะที่ขายแล้ว"], ["Cancelled", "ยกเลิกแล้ว"], ["All", "ทั้งหมด"], ["Notifications", "การแจ้งเตือน"], ["Sound", "เสียงแจ้งเตือน"], ["Type the code next to each folder, then press Save. Used only in the Excel report, never shown to customers. Clear a code and save to remove it.", "ใส่รหัสข้างชื่อโฟลเดอร์แล้วกดบันทึก รหัสจะแสดงในรายงาน Excel เท่านั้น หากต้องการลบให้ล้างรหัสแล้วบันทึก"], ["Search only • folder or code", "ค้นหาเท่านั้น • โฟลเดอร์หรือรหัส"], ["Only folders without a code", "เฉพาะโฟลเดอร์ที่ยังไม่มีรหัส"], ["Add a folder name not listed above", "เพิ่มชื่อโฟลเดอร์ที่ไม่มีในรายการ"], ["Code", "รหัส"], ["Add", "เพิ่ม"], ["Save changes", "บันทึกการแก้ไข"], ["Sales offers", "งานเสนอขาย"], ["This account is not an admin.", "บัญชีนี้ไม่มีสิทธิ์พนักงาน"], ["All links", "ทุกเลขที่งาน"], ["Copy", "คัดลอก"], ["Copied ✓", "คัดลอกแล้ว ✓"], ["View job", "เปิดดูงาน"], ["Loading…", "กำลังโหลด…"], ["Org code", "รหัสองค์กร"], ["no code", "ไม่มีรหัส"], ["Please type a folder name.", "กรุณากรอกชื่อโฟลเดอร์"], ["No changes to save.", "ไม่มีข้อมูลเปลี่ยนแปลง"], ["Saving…", "กำลังบันทึก…"], ["View", "ดูรายการ"], ["NEW", "ใหม่"], ["Show in list", "ดูในรายการ"], ["Push notifications: ON (tap to turn off)", "เปิดแจ้งเตือนแล้ว (แตะเพื่อปิด)"], ["Push is blocked in iPhone Settings", "การแจ้งเตือนถูกปิดกั้นใน iPhone"], ["Push: add this app to Home Screen first", "เพิ่มแอปลงหน้าจอโฮมก่อนเปิดแจ้งเตือน"], ["Enable push notifications", "เปิดแจ้งเตือนบนอุปกรณ์"], ["No matching jobs", "ไม่มีงานที่ตรงกัน"], ["Locked by an existing job or reservation", "ติดล็อกในงานหรือการจองเดิม"], ["Copied", "คัดลอกแล้ว"], ["You are booking for a customer. Check the details first.", "คุณกำลังจะจองแทนลูกค้า ตรวจสอบรายการก่อนดำเนินการ"], ["Only staff can cancel a reservation. Customers cannot cancel it themselves.", "ลูกค้าไม่สามารถยกเลิกเองได้ เฉพาะพนักงานเท่านั้นที่ยกเลิกได้"], ["Confirm reservation now?", "ยืนยันการจองทันทีหรือไม่?"], ["Continue", "ดำเนินการต่อ"], ["I understand", "เข้าใจแล้ว"], ["Yes, reserve now", "ใช่ ยืนยันจอง"], ["Closed", "ปิดแล้ว"], ["Job Excel", "Excel งานนี้"], ["Excel library unavailable", "ไม่สามารถโหลดเครื่องมือ Excel ได้"], ["Replace link", "ออกลิงก์ใหม่"], ["Close job", "ปิดงาน"], ["Job closed", "ปิดงานแล้ว"], ["Book for customer", "จองแทน"], ["Mark sold", "ขายแล้ว"], ["Cancel booking", "ยกเลิกจอง"], ["Customer link", "ลิงก์ลูกค้า"], ["Size (cm)", "ขนาด (ซม.)"], ["Price", "ราคา"], ["QT verified", "ตรวจ QT แล้ว"], ["Approved", "อนุมัติราคาแล้ว"], ["Checking stock…", "ตรวจสถานะล่าสุด…"], ["Stock checked", "ตรวจรหัสแล้ว"], ["Loading media from thai-qianhu…", "กำลังโหลดสื่อจากคลังปลา…"], ["No media in category folders.", "ไม่พบสื่อในโฟลเดอร์หมวดปลา"], ["Could not load the full GitHub catalog. Close and reopen to retry.", "โหลดรายการจาก GitHub ไม่สำเร็จ ปิดหน้าต่างแล้วเปิดใหม่"], ["Wait for media and Excel tools to load.", "กรุณารอให้สื่อและเครื่องมือ Excel โหลดเสร็จ"], ["Check draft template, file names, duplicate IDs, sizes, prices and currency. Use Yes for confirmed checks.", "ตรวจแบบฟอร์ม ชื่อไฟล์ รหัสซ้ำ ขนาด ราคา และสกุลเงิน กรอก Yes ในช่องที่ยืนยันแล้ว"], ["Enter a job reference first", "กรอกเลขที่งานเองก่อน"], ["Select up to 300 fish. Codes start with a letter or number and may contain spaces, _ and -.", "เลือกไม่เกิน 300 ตัว รหัสต้องเริ่มด้วยตัวเลขหรือตัวอักษรอังกฤษ ใช้ช่องว่าง _ และ - ได้"], ["Enter a customer and select at least one fish.", "กรอกชื่อลูกค้าและเลือกปลาอย่างน้อย 1 ตัว"], ["Check size, price, QT and approval for every selected fish.", "ตรวจขนาด ราคา QT และการอนุมัติให้ครบทุกตัวที่เลือก"], ["Duplicate Fish ID. Select only one file per fish.", "รหัสปลาซ้ำ เลือกเพียงหนึ่งไฟล์ต่อปลาแต่ละตัว"], ["Back to edit", "กลับไปแก้ไข"], ["Duplicate job or fish code", "เลขที่งานหรือรหัสซ้ำ"]]){labels.set(th,[th,en]);labels.set(en,[th,en])}
+for(const [en,th] of [["Admin login", "เข้าสู่ระบบพนักงาน"], ["Email", "อีเมล"], ["Password", "รหัสผ่าน"], ["Log in", "เข้าสู่ระบบ"], ["Reservations", "รายการจอง"], ["Org Codes", "รหัสองค์กร"], ["Refresh", "รีเฟรช"], ["Log out", "ออกจากระบบ"], ["＋ New job", "＋ สร้างงาน"], ["Customer name, e.g. GAC", "ชื่อลูกค้า เช่น GAC"], ["Add customer", "เพิ่มลูกค้า"], ["Update", "อัปเดต"], ["Find a job or customer", "ค้นหาเลขที่งานหรือลูกค้า"], ["Open jobs", "กำลังเปิดงาน"], ["Closed jobs", "ประวัติปิดงาน"], ["All jobs", "ทุกงาน"], ["Private link • Copy now. After leaving this page you will need a new link.", "ลิงก์ส่วนตัว • คัดลอกเก็บไว้ ปิดหน้านี้แล้วต้องออกลิงก์ใหม่"], ["Copy link", "คัดลอกลิงก์"], ["Cancel", "ยกเลิก"], ["Individual fish offers", "เสนอขายปลารายตัว"], ["Close", "ปิด"], ["Prepare an offer", "เตรียมข้อเสนอ"], ["Job reference (enter manually)", "เลขที่งาน (กรอกเอง)"], ["Customer", "ลูกค้า"], ["Company or name", "บริษัทหรือชื่อลูกค้า"], ["Market", "ตลาด"], ["Export · USD", "ส่งออก · USD"], ["Local · THB", "ในประเทศ · THB"], ["Find fish", "ค้นหาปลา"], ["Fish ID or folder", "รหัสปลาหรือโฟลเดอร์"], ["Choose fish from thai-qianhu. Confirm availability, ID and size with QT, then check price approval. Changing markets clears prices and approvals.", "เลือกปลา ตรวจรหัส ขนาด และความพร้อมกับฝ่าย QT แล้วตรวจการอนุมัติราคา หากเปลี่ยนตลาด ระบบจะล้างราคาและการอนุมัติ"], ["Excel template", "ดาวน์โหลดแบบฟอร์ม Excel"], ["Import completed template", "นำเข้าแบบฟอร์มที่กรอกแล้ว"], ["Preview offer", "ดูตัวอย่างข้อเสนอ"], ["Review the preview first. Fish are locked only when you create the link.", "ตรวจตัวอย่างก่อนยืนยัน ระบบจะล็อกปลาทั้งหมดเมื่อสร้างลิงก์เท่านั้น"], ["Customer preview", "ตัวอย่างหน้าลูกค้า"], ["Open job, lock fish and create link", "ยืนยันเปิดงาน ล็อกปลา และสร้างลิงก์"], ["Customer, code or Marking", "ลูกค้า รหัสปลา หรือ Marking"], ["Reserved + Sold", "จองและขายแล้ว"], ["Reserved only", "เฉพาะที่จอง"], ["Sold only", "เฉพาะที่ขายแล้ว"], ["Cancelled", "ยกเลิกแล้ว"], ["All", "ทั้งหมด"], ["Notifications", "การแจ้งเตือน"], ["Sound", "เสียงแจ้งเตือน"], ["Type the code next to each folder, then press Save. Used only in the Excel report, never shown to customers. Clear a code and save to remove it.", "ใส่รหัสข้างชื่อโฟลเดอร์แล้วกดบันทึก รหัสจะแสดงในรายงาน Excel เท่านั้น หากต้องการลบให้ล้างรหัสแล้วบันทึก"], ["Search only • folder or code", "ค้นหาเท่านั้น • โฟลเดอร์หรือรหัส"], ["Only folders without a code", "เฉพาะโฟลเดอร์ที่ยังไม่มีรหัส"], ["Add a folder name not listed above", "เพิ่มชื่อโฟลเดอร์ที่ไม่มีในรายการ"], ["Code", "รหัส"], ["Add", "เพิ่ม"], ["Save changes", "บันทึกการแก้ไข"], ["Sales offers", "งานเสนอขาย"], ["This account is not an admin.", "บัญชีนี้ไม่มีสิทธิ์พนักงาน"], ["All links", "ทุกเลขที่งาน"], ["Copy", "คัดลอก"], ["Copied ✓", "คัดลอกแล้ว ✓"], ["View job", "เปิดดูงาน"], ["Loading…", "กำลังโหลด…"], ["Org code", "รหัสองค์กร"], ["no code", "ไม่มีรหัส"], ["Please type a folder name.", "กรุณากรอกชื่อโฟลเดอร์"], ["No changes to save.", "ไม่มีข้อมูลเปลี่ยนแปลง"], ["Saving…", "กำลังบันทึก…"], ["View", "ดูรายการ"], ["NEW", "ใหม่"], ["Show in list", "ดูในรายการ"], ["Push notifications: ON (tap to turn off)", "เปิดแจ้งเตือนแล้ว (แตะเพื่อปิด)"], ["Push is blocked in iPhone Settings", "การแจ้งเตือนถูกปิดกั้นใน iPhone"], ["Push: add this app to Home Screen first", "เพิ่มแอปลงหน้าจอโฮมก่อนเปิดแจ้งเตือน"], ["Enable push notifications", "เปิดแจ้งเตือนบนอุปกรณ์"], ["No matching jobs", "ไม่มีงานที่ตรงกัน"], ["Locked by an existing job or reservation", "ติดล็อกในงานหรือการจองเดิม"], ["Copied", "คัดลอกแล้ว"], ["You are booking for a customer. Check the details first.", "คุณกำลังจะจองแทนลูกค้า ตรวจสอบรายการก่อนดำเนินการ"], ["Only staff can cancel a reservation. Customers cannot cancel it themselves.", "ลูกค้าไม่สามารถยกเลิกเองได้ เฉพาะพนักงานเท่านั้นที่ยกเลิกได้"], ["Confirm reservation now?", "ยืนยันการจองทันทีหรือไม่?"], ["Continue", "ดำเนินการต่อ"], ["I understand", "เข้าใจแล้ว"], ["Yes, reserve now", "ใช่ ยืนยันจอง"], ["Closed", "ปิดแล้ว"], ["Job Excel", "Excel งานนี้"], ["Excel library unavailable", "ไม่สามารถโหลดเครื่องมือ Excel ได้"], ["Replace link", "ออกลิงก์ใหม่"], ["Close job", "ปิดงาน"], ["Job closed", "ปิดงานแล้ว"], ["Book for customer", "จองแทน"], ["Mark sold", "ขายแล้ว"], ["Cancel booking", "ยกเลิกจอง"], ["Customer link", "ลิงก์ลูกค้า"], ["Size (cm)", "ขนาด (ซม.)"], ["Price", "ราคา"], ["QT verified", "ตรวจ QT แล้ว"], ["Approved", "อนุมัติราคาแล้ว"], ["Checking stock…", "ตรวจสถานะล่าสุด…"], ["Stock checked", "ตรวจรหัสแล้ว"], ["Loading media from thai-qianhu…", "กำลังโหลดสื่อจากคลังปลา…"], ["No media in category folders.", "ไม่พบสื่อในโฟลเดอร์หมวดปลา"], ["Could not load the full GitHub catalog. Close and reopen to retry.", "โหลดรายการจาก GitHub ไม่สำเร็จ ปิดหน้าต่างแล้วเปิดใหม่"], ["Wait for media and Excel tools to load.", "กรุณารอให้สื่อและเครื่องมือ Excel โหลดเสร็จ"], ["Check draft template, file names, duplicate IDs, sizes, prices and currency. Use Yes for confirmed checks.", "ตรวจแบบฟอร์ม ชื่อไฟล์ รหัสซ้ำ ขนาด ราคา และสกุลเงิน กรอก Yes ในช่องที่ยืนยันแล้ว"], ["Enter a job reference first", "กรอกเลขที่งานเองก่อน"], ["Select up to 500 fish. Codes start with a letter or number and may contain spaces, _ and -.", "เลือกไม่เกิน 500 ตัว รหัสต้องเริ่มด้วยตัวเลขหรือตัวอักษรอังกฤษ ใช้ช่องว่าง _ และ - ได้"], ["Enter a customer and select at least one fish.", "กรอกชื่อลูกค้าและเลือกปลาอย่างน้อย 1 ตัว"], ["Check size, price, QT and approval for every selected fish.", "ตรวจขนาด ราคา QT และการอนุมัติให้ครบทุกตัวที่เลือก"], ["Duplicate Fish ID. Select only one file per fish.", "รหัสปลาซ้ำ เลือกเพียงหนึ่งไฟล์ต่อปลาแต่ละตัว"], ["Back to edit", "กลับไปแก้ไข"], ["Duplicate job or fish code", "เลขที่งานหรือรหัสซ้ำ"]]){labels.set(th,[th,en]);labels.set(en,[th,en])}
 const textOf=k=>labels.has(k)?tr(...labels.get(k)):k;
 const statusName=k=>({offered:tr('เสนอแล้ว','Offered'),reserved:tr('จองแล้ว','Reserved'),sold:tr('ขายแล้ว','Sold'),released:tr('ปลดล็อก','Released'),cancelled:tr('ยกเลิกแล้ว','Cancelled')})[k]||k;
 const eventName=k=>lang==='en'?k:({published:'เปิดงาน',rotate:'เปลี่ยนลิงก์',cancel:'ยกเลิกจอง',sold:'ขายแล้ว',close:'ปิดงาน','customer reservation':'ลูกค้าจอง','staff reservation':'พนักงานจองแทน'})[k]||k;
@@ -216,6 +234,7 @@ for(const n of document.querySelectorAll('[placeholder],[aria-label],[title]'))f
  const k=n.getAttribute(attr);if(labels.has(k))bindings.push(()=>n.setAttribute(attr,textOf(k)))
 }
 function paint(){
+ document.querySelectorAll('[data-word]').forEach(n=>n.textContent=n.dataset.word.split('|')[lang==='th'?0:1]);
  document.getElementById('manualLabel').textContent=tr('เพิ่มโฟลเดอร์ที่ไม่มีในรายการ','Add a missing folder manually');
 
  document.documentElement.lang=lang;
@@ -271,7 +290,7 @@ function thumb(r){
 function btn(label,cls,fn){const b=document.createElement("button");b.textContent=label;if(cls)b.className=cls;b.onclick=fn;return b}
 function match(r,q,fs){
   return (fs==="all"||(fs==="active"?r.status!=="cancelled":r.status===fs))
-    &&(!q||(r.reserved_by+" "+r.fish_code+" "+r.folder).toLowerCase().includes(q))}
+    &&(!q||(r.reserved_by+" "+r.fish_code+" "+r.folder+" "+(r.marking||"")).toLowerCase().includes(q))}
 function render(){if($("#fc").options.length)$("#fc").options[0].textContent=tr("ทุกเลขที่งาน","All jobs");
   const q=$("#q").value.trim().toLowerCase(),fc=$("#fc").value,fs=$("#fs").value;
   const rows=ROWS.filter(r=>(!fc||r.catalog_key===fc)&&match(r,q,fs));
@@ -283,13 +302,13 @@ function render(){if($("#fc").options.length)$("#fc").options[0].textContent=tr(
     const [cat,name]=k.split("\u0000"),g=document.createElement("div");g.className="grp";
     const h=document.createElement("div");h.className="gh";const t=document.createElement("b");t.textContent=name;
     const sm=document.createElement("small");sm.textContent=cat+' · '+rs.length+tr(' ตัว',' fish');
-    const cp=btn(textOf("Copy"),"",async()=>{const text=`${name} (${cat})\n`+rs.filter(r=>r.status!=="cancelled").map(r=>`${r.folder}: ${r.fish_code}`).join("\n");try{await navigator.clipboard.writeText(text);cp.textContent=textOf("Copied ✓")}catch(e){prompt("Copy:",text)}});
+    const cp=btn(textOf("Copy"),"",async()=>{const text=`${name} (${cat})\n`+rs.filter(r=>r.status!=="cancelled").map(r=>`${r.folder}: ${r.fish_code} ${r.marking||""}`).join("\n");try{await navigator.clipboard.writeText(text);cp.textContent=textOf("Copied ✓")}catch(e){prompt("Copy:",text)}});
     h.append(t,sm,cp);g.appendChild(h);
     rs.forEach(r=>{
       const row=document.createElement("div");row.className="row";const th=thumb(r);if(th)row.appendChild(th);
       const info=document.createElement("div");info.className="info";
       const b=document.createElement("b");b.textContent=r.fish_code||r.code_key;const st=document.createElement("span");st.className="st "+r.status;st.textContent=statusName(r.status);b.appendChild(st);
-      const d1=document.createElement("div");d1.textContent=r.folder||"";const d2=document.createElement("div");d2.textContent=new Date(r.created_at).toLocaleString();
+      const d1=document.createElement("div");d1.textContent=[r.folder,r.marking&&"Marking • "+r.marking].filter(Boolean).join(" · ");const d2=document.createElement("div");d2.textContent=new Date(r.created_at).toLocaleString();
       info.append(b,d1,d2);row.appendChild(info);
       const a=document.createElement("div");a.className="acts";
       if(r.qh3_job)a.append(btn(textOf("View job"),null,()=>window.openJob(r.qh3_job)));
@@ -542,19 +561,21 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
  function share(url,token,job){$("#share").dataset.job=job;$("#url3").value=window.TQH.customer+'offer.html#'+token;$("#share").hidden=false;$("#copy3").textContent=textOf('คัดลอกลิงก์')}
  $("#copy3").onclick=()=>safe(async()=>{await navigator.clipboard.writeText($("#url3").value);$("#copy3").textContent=textOf('คัดลอกแล้ว')});
  function reserve(j,x){
+  const mark=$("#mark32");mark.value='';mark.oninput=()=>mark.setCustomValidity('');
   let stage=0;const dialog=$("#confirm3");
   function screen(){
    $("#stage").textContent=tr('จองแทนลูกค้า • ','Book for customer • ')+(stage+1)+' / 3';
    $("#question").textContent=[textOf('คุณกำลังจะจองแทนลูกค้า ตรวจสอบรายการก่อนดำเนินการ'),textOf('ลูกค้าไม่สามารถยกเลิกเองได้ เฉพาะพนักงานเท่านั้นที่ยกเลิกได้'),textOf('ยืนยันการจองทันทีหรือไม่?')][stage];
-   $("#recap").textContent=[j.label,j.customer,x.code,x.price,j.currency,$("#who").textContent].join(' · ');
+   $("#markLabel").hidden=stage>0;$("#recap").textContent=[j.label,j.customer,...(stage?["Marking "+mark.value.trim()]:[]),x.code,x.price,j.currency,$("#who").textContent].join(' · ');
    $("#yes3").textContent=[textOf('ดำเนินการต่อ'),textOf('เข้าใจแล้ว'),textOf('ใช่ ยืนยันจอง')][stage]
   }
   $("#quit3").onclick=()=>dialog.close();
   $("#yes3").onclick=e=>{
    if(e.detail>1)return;
+   if(!mark.value.trim()){mark.setCustomValidity(tr('กรอก Marking','Enter Marking'));mark.reportValidity();return}
    if(stage<2){stage++;screen();return}
    dialog.close();safe(async()=>{
-    const {error}=await sb.rpc('qh3_offer',{p_job:j.id,p_codes:[x.code],p_token:null});if(error)throw error;
+    const {error}=await sb.rpc('qh3_offer',{p_marking:mark.value.trim(),p_password:null,p_job:j.id,p_codes:[x.code],p_token:null});if(error)throw error;
     await refresh();await load();notice(tr('จองแล้ว • ','Reserved • ')+x.code)
    })
   };screen();dialog.showModal()
@@ -571,11 +592,21 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
   actions.append(btn(textOf('Excel งานนี้'),'',()=>safe(async()=>{
    if(!window.XLSX)throw Error(textOf('Excel library unavailable'));
    const wb=XLSX.utils.book_new();
-   const codes=await fetchCodes();
-   XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(d.items.map(x=>({"Org Code":codes.get(norm(x.folder))||"",Job:j.label,Customer:j.customer,Code:x.code,Variety:x.variety,Folder:x.folder,File:x.file,Size:x.cm,Price:x.price,Currency:j.currency,Status:x.state,Opened:j.opened,Closed:j.closed||''}))),"Fish");
-   XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(d.events),"History");XLSX.writeFile(wb,j.label.replace(/[^a-zA-Z0-9_-]/g,'_')+'.xlsx')
+   const codes=await fetchCodes(),latest=await api('detail',{job:id});
+   XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(latest.items.map(x=>({"Org Code":codes.get(norm(x.folder))||"",Job:j.label,Customer:j.customer,Marking:x.marking||"",Code:x.code,Variety:x.variety,Folder:x.folder,File:x.file,Size:cm(x),Price:x.price,Currency:j.currency,Status:x.state,Opened:j.opened,Closed:j.closed||''}))),"Fish");
+   const marked=latest.items.filter(x=>['sold','reserved'].includes(x.state)).sort((a,b)=>nat(a.marking||'',b.marking||'')||nat(a.code,b.code));
+   if(marked.length)XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(marked.map(x=>({Job:j.label,Customer:j.customer,Marking:x.marking||'',Code:x.code,Folder:x.folder,Size:cm(x),Price:x.price,Currency:j.currency,Status:x.state}))),"Marking");
+   XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(latest.events),"History");XLSX.writeFile(wb,j.label.replace(/[^a-zA-Z0-9_-]/g,'_')+'.xlsx')
   })));
   if(!j.closed){
+   actions.append(btn(j.has_password?tr('เปลี่ยนรหัสผ่าน','Change password'):tr('ตั้งรหัสผ่าน','Set password'),'',()=>{
+    const dlg=$("#pwDialog"),input=$("#pwNew"),msg=$("#pwMsg");input.value=msg.textContent='';$("#pwJob").textContent=j.label;
+    $("#pwClose").onclick=()=>dlg.close();
+    $("#pwSave").onclick=async()=>{
+     if(!pwOK(input.value))return msg.textContent=tr('อย่างน้อย 8 ตัวอักษร ไม่เกิน 72 ไบต์','8+ characters, up to 72 bytes');
+     try{await api('password',{job:id,password:input.value});input.value='';dlg.close();await refresh();notice(tr('บันทึกรหัสผ่านแล้ว','Password saved'))}catch(e){msg.textContent=e.message}
+    };dlg.onclose=()=>input.value='';dlg.showModal()
+   }));
    actions.append(btn(textOf('ออกลิงก์ใหม่'),'',()=>safe(async()=>{if(confirm(tr('ลิงก์เดิมของ ','Replace the current link for ')+j.label+tr(' จะใช้ไม่ได้ ยืนยัน?','? The old link will stop working.'))){const r=await api('rotate',{job:id});share(j.base,r.token,id);await refresh()}})),
    btn(textOf('ปิดงาน'),'no',()=>safe(async()=>{
     if(pending.length)return notice(tr('ต้องขายหรือยกเลิกจองก่อน • ','Sell or cancel pending reservations first • ')+pending.map(x=>x.code).join(', '));
@@ -586,7 +617,7 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
   for(const x of d.items){
    const line=makeEl('div','');line.className='fishLine';
    const media=thumb({base_url:j.base,folder:x.folder,file:x.file});if(media)line.append(media);
-   line.append(makeEl('span',[x.code,x.variety,x.cm+' cm',j.currency+' '+x.price,statusName(x.state)].join(' · ')));
+   line.append(makeEl('span',[x.code,x.variety,cm(x)+' cm',j.currency+' '+x.price,statusName(x.state),x.marking&&"Marking "+x.marking].filter(Boolean).join(' · ')));
    if(!j.closed&&x.state==='offered')line.append(btn(textOf('จองแทน'),'go',()=>reserve(j,x)));
    if(!j.closed&&x.state==='reserved')for(const [op,title] of [['sold',textOf('ขายแล้ว')],['cancel',textOf('ยกเลิกจอง')]])
     line.append(btn(title,op==='sold'?'go':'no',()=>safe(async()=>{
@@ -596,7 +627,7 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
    panel.append(line)
   }
   const history=makeEl('details','');history.append(makeEl('summary',tr('ประวัติ • ','History • ')+d.events.length));
-  for(const e of d.events)history.append(makeEl('small',[new Date(e.at).toLocaleString(),eventName(e.action),e.code,e.actor||textOf('Customer link')].filter(Boolean).join(' · ')));
+  for(const e of d.events)history.append(makeEl('small',[new Date(e.at).toLocaleString(),eventName(e.action),e.code,e.marking,e.actor||textOf('Customer link')].filter(Boolean).join(' · ')));
   panel.append(history)
  }
 
@@ -605,12 +636,44 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
  const note=t=>$("#feedback").textContent=localMessage(t);
  const columns=["Fish ID","Original photo filename","Species/Variety","Size (cm)","Selling price","Currency","Tank location","Supplier or breeding source","Received date","QT availability","Selling price approval","Target customer or market"];
  const yes=v=>/^(yes|approved|confirmed|available|ผ่าน|อนุมัติ)$/i.test(String(v).trim());
- function count(){
+  const sizeText=v=>String(v).trim().replace(/[–—]/g,'-').replace(/\s*-\s*/g,'-');
+ function sizeOK(v){
+  const s=sizeText(v),[lo,hi]=s.split('-').map(Number);
+  return /^\d{1,4}(\.\d{1,2})?(-\d{1,4}(\.\d{1,2})?)?$/.test(s)&&lo>0&&(hi===undefined||hi>=lo)
+ }
+ const cm=x=>x.cm_end==null?x.cm:x.cm+'-'+x.cm_end;
+ const pwOK=p=>p.trim().length>=8&&new TextEncoder().encode(p).length<=72;
+ const visible=()=>rows.filter(r=>!r.line.hidden&&!r.on.disabled);
+ const batch=()=>visible().filter(r=>r.on.checked);
+ const resetBatch=()=>{$("#size32").value=$("#price32").value="";$("#qt32").checked=$("#approve32").checked=false};
+ $("#group32").onchange=filter;
+ $("#all32").onclick=()=>{visible().forEach(r=>r.on.checked=true);count()};
+ $("#none32").onclick=()=>{visible().forEach(r=>r.on.checked=false);count()};
+ $("#apply32").onclick=()=>{
+  const set=batch(),s=sizeText($("#size32").value),p=$("#price32").value,q=$("#qt32").checked,a=$("#approve32").checked;
+  if(!set.length)return note(tr('เลือกปลาก่อน','Select fish first'));
+  if(s&&!sizeOK(s))return note(tr('ตรวจขนาด เช่น 4-6','Check size, e.g. 4-6'));
+  if(!$("#price32").validity.valid||p&&!(+p>0))return note(tr('ตรวจราคา','Check price'));
+  if(!s&&!p&&!q&&!a)return note(tr('เลือกค่าที่ต้องการใช้ก่อน','Enter a batch value first'));
+  if(q&&set.some(r=>!sizeOK(s||r.size.value))||a&&set.some(r=>!(+(p||r.price.value)>0)))return note(tr('ตรวจขนาดหรือราคาก่อนยืนยัน','Check size or price before approval'));
+  if(!confirm(tr('ใช้ค่ากับปลาที่เลือกและแสดงอยู่ ','Apply to visible selection of ')+set.length+'?'))return;
+  for(const r of set){
+   if(s){r.size.value=s;r.qt.checked=false}if(p){r.price.value=p;r.approved.checked=false}
+   if(q)r.qt.checked=true;if(a)r.approved.checked=true
+  }
+  resetBatch();note(tr('อัปเดตแล้ว ','Updated ')+set.length)
+ };
+ $("#reload32").onclick=async()=>{
+  if(rows.length&&!confirm(tr('โหลดคลังใหม่และล้างข้อมูลปลาที่ยังไม่ได้บันทึก?','Reload and discard unsaved fish edits?')))return;
+  stock.replaceChildren();rows=[];loaded=false;$("#findFish").value='';$("#group32").length=1;resetBatch();count();await $("#draft").onclick()
+ };
+function count(){
+   $("#batchCount").textContent=batch().length+' / '+visible().length+tr(' ตัวที่แสดง',' visible');
    $("#picked").textContent=rows.filter(r=>r.on.checked).length+tr(' ตัวที่เลือก · ',' selected · ')+market.value;
  }
  function filter(){
-   const q=$("#findFish").value.trim().toLowerCase();
-   for(const r of rows)r.line.hidden=!(r.id+" "+r.folder).toLowerCase().includes(q);
+   resetBatch();const q=$("#findFish").value.trim().toLowerCase();
+   for(const r of rows)r.line.hidden=!((!$("#group32").value||$("#group32").value===r.folder)&&(r.id+" "+r.folder).toLowerCase().includes(q));count();
  }
  function make(folder,file){
    const id=file.replace(/\.[^.]+$/,""),line=document.createElement("div");
@@ -621,15 +684,15 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
      else{input.min="0.01";input.step="0.01";label.append(title,input)}
      line.append(label);return input
    }
-   const on=field(id+" · "+folder,"checkbox"),size=field(textOf("Size (cm)"),"number"),price=field(textOf("Price"),"number"),qt=field(textOf("QT verified"),"checkbox"),approved=field(textOf("Approved"),"checkbox");
-   size.oninput=()=>qt.checked=false;price.oninput=()=>approved.checked=false;
+   const on=field(id+" · "+folder,"checkbox"),size=field(textOf("Size (cm)"),"text"),price=field(textOf("Price"),"number"),qt=field(textOf("QT verified"),"checkbox"),approved=field(textOf("Approved"),"checkbox");
+   size.placeholder="4-6";size.oninput=()=>qt.checked=false;price.oninput=()=>approved.checked=false;
    for(const [input,k] of [[size,'Size (cm)'],[price,'Price'],[qt,'QT verified'],[approved,'Approved']])input.dataset.caption=k;
    const badge=makeEl('b','');line.firstChild.append(badge);
    line.append(thumb({base_url:base,folder,file}));
    knownFolders.add(folder);stock.append(line);rows.push({badge,id,folder,file,line,on,size,price,qt,approved,variety:folder});
  }
  $("#draft").onclick=async()=>{
-   panel.showModal();note(textOf('ตรวจสถานะล่าสุด…'));
+   if(!panel.open)panel.showModal();note(textOf('ตรวจสถานะล่าสุด…'));
    try{await refresh()}catch(e){note(e.message);return}if(loaded){note(textOf('ตรวจรหัสแล้ว'));return}
    note(textOf("Loading media from thai-qianhu…"));
    try{
@@ -641,11 +704,11 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
        const p=t.path.split("/");
        if(t.type==="blob"&&p.length===2&&!/^[._]|^(assets|docs|node_modules)$/i.test(p[0])&&/\.(jpg|jpeg|webp|png|avif|gif|mp4|webm|mov|m4v)$/i.test(p[1]))make(...p)
      }
-     loaded=!!rows.length;filter();busy();note(loaded?rows.length+tr(' ไฟล์ • เลือกหนึ่งไฟล์ต่อหนึ่งรหัส',' media files · Choose one file per Fish ID.'):textOf("No media in category folders."));
+     $("#group32").length=1;for(const f of new Set(rows.map(r=>r.folder)))$("#group32").add(new Option(f,f));loaded=!!rows.length;filter();busy();note(loaded?rows.length+tr(' ไฟล์ • เลือกหนึ่งไฟล์ต่อหนึ่งรหัส',' media files · Choose one file per Fish ID.'):textOf("No media in category folders."));
    }catch{note(textOf("Could not load the full GitHub catalog. Close and reopen to retry."))}
  };
- $("#findFish").oninput=filter;stock.onchange=count;
- market.onchange=()=>{for(const r of rows){r.price.value="";r.approved.checked=false}count()};
+ $("#findFish").oninput=filter;stock.onchange=()=>{resetBatch();count()};
+ market.onchange=()=>{resetBatch();for(const r of rows){r.price.value="";r.approved.checked=false}count()};
  $("#blank").onclick=()=>{
    if(!window.XLSX||!loaded)return note(textOf("Wait for media and Excel tools to load."));
    const wb=XLSX.utils.book_new(), chosen=rows.filter(r=>r.on.checked);
@@ -663,7 +726,7 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
      for(const [id,name,v,size,price,c,,,,qt,ok] of data){
        if(!size&&!price)continue;
        const hits=rows.filter(r=>r.id===id&&r.file===name);
-       if(hits.length!==1||hits[0].on.disabled||updates.has(hits[0])||c!==market.value||!(+size>0&&+price>0))throw Error();
+       if(hits.length!==1||hits[0].on.disabled||updates.has(hits[0])||c!==market.value||(!sizeOK(size)||!(+price>0)))throw Error();
        updates.set(hits[0],{size,price,qt,ok,v})
      }
      if(!updates.size)throw Error();
@@ -678,11 +741,13 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
  }
  let draft=null;$("#see").onclick=()=>{
    const label=$("#jobLabel").value.trim();if(!label)return note(textOf("กรอกเลขที่งานเองก่อน"));const customer=$("#customer").value.trim(),picked=rows.filter(r=>r.on.checked);
-   if(picked.length>300||picked.some(r=>!/^[A-Za-z0-9][A-Za-z0-9 _-]{0,79}$/.test(r.id)))return note(textOf("เลือกไม่เกิน 300 ตัว รหัสต้องเริ่มด้วยตัวเลขหรือตัวอักษรอังกฤษ ใช้ช่องว่าง _ และ - ได้"));
+   if(picked.length>500||picked.some(r=>!/^[A-Za-z0-9][A-Za-z0-9 _-]{0,79}$/.test(r.id)))return note(textOf("เลือกไม่เกิน 500 ตัว รหัสต้องเริ่มด้วยตัวเลขหรือตัวอักษรอังกฤษ ใช้ช่องว่าง _ และ - ได้"));
    if(!customer||!picked.length)return note(textOf("Enter a customer and select at least one fish."));
-   if(picked.some(r=>!r.qt.checked||!r.approved.checked||!(+r.price.value>0&&+r.size.value>0)||!r.price.validity.valid||!r.size.validity.valid))return note(textOf("Check size, price, QT and approval for every selected fish."));
+   const bad=picked.map(r=>[r.id,[!sizeOK(r.size.value)&&tr('ขนาด','Size'),(!(+r.price.value>0)||!r.price.validity.valid)&&tr('ราคา','Price'),!r.qt.checked&&'QT',!r.approved.checked&&tr('อนุมัติราคา','Approval')].filter(Boolean)]).filter(x=>x[1].length);
+   if(bad.length)return note(bad.map(([id,fields])=>id+' • '+fields.join(', ')).join('\n'));
+   if(!pwOK($("#pass32").value))return note(tr('กรอกรหัสผ่านอย่างน้อย 8 ตัวอักษร ไม่เกิน 72 ไบต์','Enter a partner password of 8+ characters, up to 72 bytes'));
    if(new Set(picked.map(r=>r.id.toLowerCase().replace(/[\s_-]+/g,""))).size!==picked.length)return note(textOf("Duplicate Fish ID. Select only one file per fish."));
-   const items=picked.map(r=>({qt:true,approved:true,id:r.id,folder:r.folder,file:r.file,variety:r.variety,size:+r.size.value,price:+r.price.value}));
+   const items=picked.map(r=>({qt:true,approved:true,id:r.id,folder:r.folder,file:r.file,variety:r.variety,size:sizeText(r.size.value),price:+r.price.value}));
 
    draft={label,customer,currency:market.value,items,base};
    $("#editDraft").hidden=true;$("#exitDraft").textContent=textOf("กลับไปแก้ไข");frame.hidden=false;
@@ -694,15 +759,15 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
    if(!draft||!confirm(tr('เปิดงาน ','Open job ')+draft.label+' • '+draft.customer+tr(' • ล็อก ',' • Lock ')+draft.items.length+tr(' ตัว?',' fish?')))return;
    const b=$("#publish"),d=draft;b.disabled=true;$("#exitDraft").disabled=true;
    try{
-    const r=await api('publish',d);
+    const r=await api('publish',{...d,password:$('#pass32').value});
     if($("#appView").hidden)return;
-    panel.close();back();$("#jobLabel").value=$("#customer").value='';
+    panel.close();back();resetBatch();$("#pass32").value=$("#findFish").value="";$("#jobLabel").value=$("#customer").value='';
     stock.replaceChildren();rows=[];loaded=false;
     current=r.id;$("#jfilter").value="open";$("#jq").value="";share(base,r.token,r.id);await safe(refresh)
    }catch(e){$("#pubErr").textContent=e.code==='23505'?textOf('เลขที่งานหรือรหัสซ้ำ'):localMessage(e.message)}
    finally{b.disabled=false;$("#exitDraft").disabled=false}
  };
- $("#exitDraft").onclick=()=>frame.hidden?panel.close():back();panel.onclose=back;panel.oncancel=e=>{if($("#publish").disabled)e.preventDefault()};
+ $("#exitDraft").onclick=()=>frame.hidden?panel.close():back();panel.onclose=()=>{back();$("#pass32").value=""};panel.oncancel=e=>{if($("#publish").disabled)e.preventDefault()};
  document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{
    lang=b.dataset.lang;try{localStorage.setItem('tqh_admin_lang',lang)}catch{}paint();
    if(!$("#appView").hidden){
