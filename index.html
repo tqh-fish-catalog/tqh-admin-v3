@@ -158,6 +158,136 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 #codes331 .codeFoot button{padding:7px 10px}
 #codes331 .codeFoot button:disabled{opacity:.45}
 .codeErr{color:#a63826}.codeOK{color:#11665f}
+</style><style>:root{--accent:#08786c;--bg:#f3f6f8;--surface:white;--ink:#152e43;--navy:#102b40;--line:#dce5ea;--muted:#576d7e;color-scheme:light}
+#appView{padding-left:209px}
+#nav34{position:fixed;inset:0 auto 0 0;width:209px;background:#102b40;color:white;padding:26px 13px;z-index:10}
+.brand34{font-weight:700;letter-spacing:1px;padding:0 12px 29px}.brand34 small{display:block;font-size:11px;color:#8addcc;letter-spacing:2px;margin-top:4px}
+#nav34 button{display:flex;gap:13px;align-items:center;background:none;border:0;color:#cddee8;width:100%;margin:6px 0;padding:14px;text-align:left;font-size:15px}
+#nav34 button[aria-current=true],#nav34 button:hover{background:#215064;color:white}
+#nav34 button[data-to=new]{color:#91edda}
+#appView header{background:white;color:var(--ink);border-bottom:1px solid var(--line);gap:10px;flex-wrap:nowrap;min-height:62px}
+#appView h1{min-width:0;font-weight:700;white-space:nowrap}
+#appView h1 span{font-size:inherit;color:var(--accent);opacity:1}
+#appView header button:not([data-lang]){color:var(--navy);border-color:var(--line);font-size:18px;padding:5px 10px;min-width:42px}
+#appView .wrap{max-width:1060px;padding:24px 26px 100px}
+#desk{border:0;padding:0;background:none;margin:0}
+#appView button,dialog button{border-radius:10px;transition:background .15s}
+#appView button:focus-visible,dialog button:focus-visible{outline:3px solid #37af9e;outline-offset:1px}
+#appView input:not([type=checkbox]),#appView select,dialog input:not([type=checkbox]),dialog select{font-size:16px;min-width:0;background:white;min-height:44px}
+#appView button.go,dialog button.go,#new34,#create33{background:#087469;color:white;border-color:transparent}
+button:disabled{cursor:default;opacity:.55}
+.line34,.tools34,.pager34,.tabs34{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:10px 0}
+.line34{justify-content:space-between;margin:0 0 16px}
+.line34 h2,.line34 h3,.sheet34>h2{margin:0}
+#desk h2{font-size:25px}#desk h3{font-size:18px}
+.sheet34,#share{border-radius:18px;padding:20px;background:white;border:1px solid var(--line);margin:14px 0;box-shadow:0 4px 16px #163b5205}
+#counts{padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:13px;background:none}
+#counts button{text-align:left;min-width:0;padding:17px 18px;background:#e0f4ee;border:0;color:#096357;border-radius:16px}
+#counts button:nth-child(2){background:#fff0d8;color:#885311}#counts button:nth-child(3){background:#e2ecf6;color:#295880}
+#counts strong{display:block;font-size:32px;letter-spacing:-1px;margin-top:7px}
+#joblist{max-height:none;overflow:visible}
+#desk .job34,#joblist button.job34{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 6px;border-radius:0;border:0;border-top:1px solid #e6edf1;margin:0;background:white}
+.job34 span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
+.job34 b,.albumInfo34 b{font-size:15px}
+.job34 small,.albumInfo34 small{display:block;color:var(--muted);font-weight:400;font-size:13px;margin-top:4px}
+.job34 em{font-style:normal;color:#006851;background:#e4f6ee;padding:5px 10px;border-radius:30px;font-size:12px}
+.done34 em{background:#edf1f5;color:#506473}
+.job34 span:last-child{font-size:21px;color:#647d90}
+#desk .job34:hover,#cards33 .albumInfo34:hover{background:#f2faf9}
+#desk .fields{flex-wrap:wrap}
+#desk #jq,#desk #custName{flex:2 1 190px}
+.tools34>*{flex:1 1 154px;min-width:0}
+.tools34 button{flex:0 1 auto}
+.pager34{justify-content:center}
+.pager34:empty,#notice:empty,#alog33:empty{display:none}
+.pager34 button{font-size:21px;width:44px}
+.pager34 select{width:auto}
+#share button{margin:6px 0}
+.tabs34{background:var(--bg);border-radius:12px;padding:4px;gap:2px;scroll-margin-top:90px}
+.tabs34 button{background:transparent;border:0;flex:1;white-space:nowrap;padding:9px 4px;min-height:42px}
+.tabs34 button[aria-pressed=true]{background:#fff;color:#046c61;box-shadow:0 1px 4px #0d405420}
+#detail .fields button{flex-shrink:1}
+#detail>h3{margin:0}
+#detail small{padding:5px 0}
+#detail .summary33{padding:12px}
+#detail .fishLine{gap:8px}
+#detail .fishLine span{font-size:14px}
+#detail .bar33{border-bottom:1px solid var(--line);padding-bottom:10px}
+#albums33{padding:18px;width:min(820px,96vw);max-height:92dvh}
+#albums33 .offerHead h2{margin:0}
+#albums33 summary,#desk summary{cursor:pointer;color:var(--accent);font-size:15px;font-weight:600;padding:9px 0}
+.albumRow34{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);gap:6px}
+.albumRow34 details{display:contents}
+#albums33 .albumRow34 summary{list-style:none;text-align:center;font-size:24px;border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:3px}
+.albumRow34 summary::-webkit-details-marker{display:none}
+.albumRow34 .bar33{grid-column:1/-1;gap:6px;padding:10px;background:var(--bg);border-radius:10px;margin:0}
+.albumRow34 details:not([open]) .bar33{display:none}
+.albumInfo34{display:grid;grid-template-columns:68px minmax(0,1fr);align-items:center;gap:12px;text-align:left;overflow-wrap:anywhere;border:none;padding:5px}
+.albumInfo34 .th{width:68px;height:68px;border-radius:12px}
+.grid34{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(144px,44%),1fr));gap:12px}
+.tile34{border:1px solid var(--line);border-radius:13px;overflow:hidden;position:relative;display:grid;cursor:pointer}
+.tile34 .th{width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#eef2f6}
+.tile34 input{position:absolute;top:6px;left:6px;width:22px;height:22px;accent-color:var(--accent);z-index:1}
+.tile34:has(:checked){outline:3px solid var(--accent);background:#e0f4ee}
+.tile34 b,.tile34 small{margin:5px 10px;overflow-wrap:anywhere}
+#controls33{width:100%}
+#alog33{position:static}
+#offers .fields>*{min-width:0;max-width:100%}
+#offers .fishLine label:first-child{min-width:0}
+#appView .row{overflow-wrap:anywhere}
+@media(max-width:780px){
+ #appView{padding:0}
+ #nav34{inset:auto 0 0 0;display:flex;width:100%;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+ .brand34,#appView #who{display:none}
+ #nav34 button{margin:0;flex-direction:column;gap:4px;padding:9px 0;font-size:12px;text-align:center}
+ #nav34 button[data-to=new] svg{color:#93f6d9}
+ #appView header{gap:6px;padding:calc(8px + env(safe-area-inset-top)) 12px 8px}
+ #appView header .toggleLang button{padding:6px 8px;min-height:34px}
+ #appView .wrap{padding:17px 12px calc(94px + env(safe-area-inset-bottom))}
+ #counts{gap:6px}#counts button{padding:12px 8px;font-size:12px;border-radius:11px}#counts strong{font-size:26px}
+ #desk h2{font-size:21px}
+ .sheet34,#share{padding:13px}
+ #albums33{padding:12px}
+ #detail .bar33 span{flex-basis:100%}
+ #detail .fishLine>span{flex-basis:130px}
+ #detail .fishLine button{flex-grow:1}
+ #desk .fields>*{max-width:100%}
+ .albumInfo34{grid-template-columns:52px minmax(0,1fr);gap:8px}
+ .albumInfo34 .th{width:52px;height:54px}
+ .albumInfo34 small{font-size:12px}
+ #toasts{bottom:calc(85px + env(safe-area-inset-bottom))}
+}
+#toasts{pointer-events:none;bottom:auto}#toasts>*{pointer-events:auto}#toasts>*:nth-child(n+2){display:none}
+#accounts34,#account34{overflow-wrap:anywhere;flex:1 1 100%;color:var(--muted)}
+#desk button.no,#albums33 button.no{color:#ab3b35;border-color:#f0cbc7}
+#offers .offerHead:first-child,#albums33 .offerHead:first-child{position:sticky;top:-1px;background:white;z-index:3}
+#offers .offerHead:first-child{padding:6px 0;border-bottom:1px solid var(--line)}
+#offers .offerHead:first-child strong{font-size:14px}
+#offers .offerHead:first-child .toggleLang{margin-left:auto}
+#stock{min-height:0;max-height:52dvh}
+#stock .fishLine input:not([type=checkbox]){max-width:100%}
+@media(max-width:540px){
+ #offers .offerHead:first-child strong{display:none}
+ #offers .offerHead:first-child .toggleLang{margin-left:0}
+ #offers{padding:12px}
+ #offers #editDraft>.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+ #offers #editDraft>.fields:first-of-type label:last-child{grid-column:1/-1}
+ #offers #editDraft>.fields button{grid-column:auto}
+ #offers input[type=date]{width:100%;min-width:0;max-width:100%;appearance:none}
+ #stock .fishLine{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ #stock .fishLine label:first-child{grid-column:1/-1;padding-right:72px;min-height:56px}
+ #stock .fishLine{position:relative}
+ #stock .fishLine .th{position:absolute;right:0;top:8px}
+ #stock .fishLine label{width:auto;min-width:0}
+ #stock .fishLine[hidden]{display:none}
+ #offers #stock .fishLine input[type=checkbox]{margin:0 3px 0 0}
+ #albums33 .tools34{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #albums33 .tools34 input,#albums33 .tools34 button.go{grid-column:1/-1}
+ #albums33 .tools34 select{padding:8px;font-size:14px}
+ #albums33 .tools34 select:only-of-type{grid-column:1/-1}
+ #albums33 .tools34 #quick34{grid-column:auto}
+ #detail .bar33 button{min-height:42px}
+}
 </style></head>
 <body>
 <div id="loginView" class="login" hidden>
@@ -169,26 +299,35 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
   <button id="lgo" style="background:var(--navy);color:#fff;border-color:var(--navy)">Log in</button>
 </div>
 <div id="appView" hidden>
-  <header><h1>Reservations</h1><div class="toggleLang"><button type="button" data-lang="th">ไทย</button><button type="button" data-lang="en">English</button></div><span id="who"></span><button id="bell" aria-label="Notifications">🔔<span class="bdg" id="bn" hidden>0</span></button><button id="oc">Org Codes</button><button id="refresh">Refresh</button><button id="logout">Log out</button></header>
+  <nav id="nav34"><div class="brand34">THAI QIAN HU<small>SALES &nbsp; / &nbsp; V3.4</small></div><button data-to="home"><span data-word="หน้าหลัก|Home"></span></button><button data-to="album"><span data-word="อัลบั้ม|Albums"></span></button><button data-to="new"><span data-word="สร้างงาน|New offer"></span></button><button data-to="jobs"><span data-word="งานขาย|Jobs"></span></button><button data-to="more"><span data-word="เพิ่มเติม|More"></span></button></nav><header><h1>QH <span>Sales</span></h1><div class="toggleLang"><button type="button" data-lang="th">ไทย</button><button type="button" data-lang="en">English</button></div><span id="who"></span><button id="bell" aria-label="Notifications">🔔<span class="bdg" id="bn" hidden>0</span></button><button id="refresh" aria-label="Refresh">↻</button></header>
   <div class="wrap">
     <section id="desk">
-<div class="offerHead"><strong>THAI QIAN HU &nbsp; / &nbsp; V3.3.1 · <span>Sales offers</span></strong><button id="album33" data-word="อัลบั้มปลา|Fish Albums"></button><button id="draft">＋ สร้างงาน</button></div>
+<section data-view34="home">
+<div class="line34"><h2 data-word="ภาพรวมงานขาย|Overview"></h2><button id="new34" class="go" data-word="＋ สร้างงาน|＋ New offer"></button></div>
 <div id="counts"></div>
-<div class="fields"><input id="custName" placeholder="ชื่อลูกค้า เช่น GAC"><button id="addCust">เพิ่มลูกค้า</button><button id="reloadJobs">อัปเดต</button></div>
+<section class="sheet34"><div class="line34"><h3 data-word="5 งานล่าสุด|Recent jobs"></h3><button id="allJobs34" data-word="ดูทั้งหมด ›|View all ›"></button></div><div id="recent34"></div></section>
+<button id="media34" data-word="จัดการอัลบั้มปลา ›|Manage fish albums ›"></button></section>
+<section data-view34="more" hidden class="sheet34"><h2 data-word="เพิ่มเติม|More"></h2>
+<div class="tools34"><small id="account34"></small><button id="reserv34" data-word="รายการจองทั้งหมด|Reservations"></button><button id="oc">Org Codes</button><button id="logout">Log out</button></div>
+<h3 data-word="ลูกค้า|Customers"></h3><details><summary data-word="＋ เพิ่มลูกค้า|＋ Add customer"></summary><div class="fields"><input id="custName" placeholder="ชื่อลูกค้า เช่น GAC"><button id="addCust">เพิ่มลูกค้า</button><button id="reloadJobs">อัปเดต</button></div>
+</details><input id="clientQ34" type="search" placeholder="ค้นหา / Search"><div id="clients34"></div><div id="cp34"></div></section>
 <datalist id="customers"></datalist>
+<section data-view34="jobs" class="sheet34" hidden><div class="line34"><h2 data-word="งานขาย|Sales jobs"></h2><button id="draft">＋ สร้างงาน</button></div>
 <div class="fields"><input id="jq" placeholder="ค้นหาเลขที่งานหรือลูกค้า"><select id="jfilter"><option value="open">กำลังเปิดงาน</option><option value="closed">ประวัติปิดงาน</option><option value="all">ทุกงาน</option></select></div>
-<div id="joblist"></div>
+<select id="jump34"></select><div id="joblist"></div><div id="jp34"></div></section>
+<div data-view34="detail" hidden><button id="back34" data-word="‹ รายการงาน|‹ All jobs"></button></div>
+<button hidden id="album33"></button>
 <p id="notice" role="status"></p>
 <div id="share" hidden><label>ลิงก์ส่วนตัว • คัดลอกเก็บไว้ ปิดหน้านี้แล้วต้องออกลิงก์ใหม่<input id="url3" readonly></label><button id="msg33" data-word="คัดลอกข้อความ|Copy message"></button> <button id="send33" data-word="แชร์|Share"></button> <button id="copy3">คัดลอกลิงก์</button></div>
-<div id="detail"></div>
+<div id="detail" class="sheet34" data-view34="detail" hidden></div>
 </section>
-<div class="offerHead"><h3>Reservations</h3></div>
+<div data-view34="bookings" hidden class="line34"><button id="bookBack34" data-word="‹ กลับ|‹ Back"></button><h3>Reservations</h3></div>
 <dialog id="pwDialog"><h3 id="pwJob"></h3><label><span data-word="ตั้งรหัสผ่านใหม่สำหรับงานนี้|Set a new partner password"></span><input id="pwNew" type="password" autocomplete="new-password" placeholder="8+ ••••••••"></label><p id="pwMsg"></p><div class="offerHead"><button id="pwClose" data-word="ยกเลิก|Cancel"></button><button id="pwSave" data-word="บันทึก|Save"></button></div></dialog>
 <dialog id="confirm3" ><b id="stage"></b><h3 id="question"></h3><label id="markLabel">Marking *<input id="mark32" maxlength="60" autocomplete="off" placeholder="FF"></label><p id="recap"></p><div class="offerHead"><button id="quit3">ยกเลิก</button><button class="pri" id="yes3"></button></div></dialog>
 <dialog id="offers" style="width:min(950px,96vw)">
 <div class="offerHead"><strong>Individual fish offers</strong><div class="toggleLang"><button type="button" data-lang="th">ไทย</button><button type="button" data-lang="en">English</button></div><button id="exitDraft">Close</button></div>
 <div id="editDraft">
-<p>THAI QIAN HU &nbsp; / &nbsp; V3.3.1</p>
+<p>THAI QIAN HU &nbsp; / &nbsp; V3.4</p>
 <h2>Prepare an offer</h2>
 <div class="fields"><label>Customer<input list="customers" id="customer" maxlength="60" placeholder="Company or name"></label><label><span data-word="วันที่งาน|Job date"></span><input id="day33" type="date" min="2000-01-01" max="2099-12-31" required></label><label><span data-word="เลขที่งาน|Job reference"></span><input id="jobLabel" readonly placeholder="GAC 28/01/27"></label>
 <label>Market<select id="market"><option value="USD">Export · USD</option><option value="THB">Local · THB</option></select></label>
@@ -213,13 +352,13 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 </div>
 <iframe id="sample" hidden title="Customer preview" style="border:0;width:100%;height:73vh"></iframe><button hidden id="publish">ยืนยันเปิดงาน ล็อกปลา และสร้างลิงก์</button><p id="pubErr"></p>
 </dialog>
-<div class="bar">
+<section hidden data-view34="bookings"><div class="bar">
       <input id="q" type="search" placeholder="Customer, code or Marking">
       <select id="fc"></select>
       <select id="fs"><option value="active">Reserved + Sold</option><option value="reserved">Reserved only</option><option value="sold">Sold only</option><option value="cancelled">Cancelled</option><option value="all">All</option></select>
     </div>
     <div class="sum" id="sum"></div>
-    <div id="list"></div>
+    <div id="list"></div><div id="rp34"></div></section>
   </div>
 </div>
 <div id="toasts"></div>
@@ -241,9 +380,9 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 
 <dialog id="albums33"><fieldset id="controls33">
 <div class="offerHead"><h2 data-word="อัลบั้มปลา|Fish Albums"></h2><button id="close33" data-word="ปิด|Close"></button></div>
-<p data-word="ไฟล์จะเผยแพร่ใน GitHub สาธารณะ • เลือกรูปแล้วตั้งรหัสปลาได้ 1 ไฟล์ต่อรหัส สูงสุด 8 MB ต่อไฟล์|Public GitHub • Choose files, then set fish codes. One file per code, up to 8 MB each."></p>
+<div id="albHome34"><div class="tools34"><input type="search" id="aq34" placeholder="ชื่ออัลบั้ม / Fish ID"><select id="quick34"></select><select id="albumState34"><option value="" data-word="ทุกสถานะ|All statuses"></option><option value="free" data-word="พร้อมขาย|Available"></option><option value="busy" data-word="ติดงาน|Locked"></option><option value="sold" data-word="มีปลาขายแล้ว|With sales"></option></select></div><details id="createBox34"><summary data-word="＋ สร้างอัลบั้ม|＋ Create album"></summary><p data-word="ไฟล์จะเผยแพร่ใน GitHub สาธารณะ • เลือกรูปแล้วตั้งรหัสปลาได้ 1 ไฟล์ต่อรหัส สูงสุด 8 MB ต่อไฟล์|Public GitHub • Choose files, then set fish codes. One file per code, up to 8 MB each."></p>
 <div class="bar33"><label for="title33" data-word="ชื่ออัลบั้ม|Album name"></label><input id="title33" maxlength="80" placeholder="BLACK STAR"><button class="go" id="create33" data-word="＋ สร้างอัลบั้ม|＋ Create album"></button></div>
-<div id="alog33" role="status"></div><div id="cards33"></div></fieldset></dialog>
+</details><div class="tabs34"><button id="active34"></button><button id="old34"></button></div></div><div id="alog33" role="status"></div><div id="cards33"></div><div id="ap34"></div></fieldset></dialog>
 <script>
 let lang='th';try{if(localStorage.getItem('tqh_admin_lang')==='en')lang='en'}catch{}
 const tr=(th,en)=>lang==='th'?th:en;
@@ -311,7 +450,7 @@ async function load(){
   const cur=$("#fc").value;const cats=[...new Set(ROWS.map(r=>r.catalog_key))].sort();
   $("#fc").innerHTML="";const o=document.createElement("option");o.value="";o.textContent=textOf("All links");$("#fc").appendChild(o);
   cats.forEach(c=>{const x=document.createElement("option");x.value=c;x.textContent=c;$("#fc").appendChild(x)});
-  $("#fc").value=cats.includes(cur)?cur:"";render();initSeen();updateBadge();if($("#nt").open)drawNotif(SEEN)}
+  $("#fc").value=cats.includes(cur)?cur:"";render();window.metrics34?.();initSeen();updateBadge();if($("#nt").open)drawNotif(SEEN)}
 function subscribe(){
   if(CH)return;
   CH=sb.channel("admin_res").on("postgres_changes",{event:"*",schema:"public",table:"fish_reservations"},p=>{if(p.eventType==="INSERT"&&p.new)queueNew(p.new);scheduleLoad();clearTimeout(window.qhTimer);window.qhTimer=setTimeout(window.qhLoad,900)}).subscribe()}
@@ -324,24 +463,26 @@ function btn(label,cls,fn){const b=document.createElement("button");b.textConten
 function match(r,q,fs){
   return (fs==="all"||(fs==="active"?r.status!=="cancelled":r.status===fs))
     &&(!q||(r.reserved_by+" "+r.fish_code+" "+r.folder+" "+(r.marking||"")).toLowerCase().includes(q))}
-function render(){if($("#fc").options.length)$("#fc").options[0].textContent=tr("ทุกเลขที่งาน","All jobs");
+let resIndex=0;function render(start=0){resIndex=typeof start==="number"?start:0;if($("#fc").options.length)$("#fc").options[0].textContent=tr("ทุกเลขที่งาน","All jobs");
   const q=$("#q").value.trim().toLowerCase(),fc=$("#fc").value,fs=$("#fs").value;
-  const rows=ROWS.filter(r=>(!fc||r.catalog_key===fc)&&match(r,q,fs));
-  const groups=new Map();rows.forEach(r=>{const k=r.catalog_key+"\u0000"+r.reserved_by;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r)});
-  $("#sum").textContent=rows.length+tr(' ตัว · ',' fish · ')+groups.size+tr(' กลุ่ม',' groups');
+  const allRows=ROWS.filter(r=>(!fc||r.catalog_key===fc)&&match(r,q,fs));
+  const rows=allRows.slice(resIndex*10,resIndex*10+10),rp=$("#rp34");rp.className="pager34";rp.replaceChildren();if(allRows.length>10){
+ const l=btn("‹","",()=>render(resIndex-1)),r=btn("›","",()=>render(resIndex+1));l.disabled=!resIndex;r.disabled=(resIndex+1)*10>=allRows.length;rp.append(l,(resIndex+1)+" / "+Math.ceil(allRows.length/10),r)}
+ const groups=new Map();rows.forEach(r=>{const k=r.catalog_key+"\u0000"+r.reserved_by;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r)});
+  $("#sum").textContent=allRows.length+tr(' ตัว · หน้านี้ ',' fish · ')+groups.size+tr(' กลุ่ม',' groups');
   const list=$("#list");list.innerHTML="";
   if(!rows.length){list.innerHTML='<div class="empty">'+tr("ไม่มีรายการจอง","No reservations")+'</div>';return}
   groups.forEach((rs,k)=>{
     const [cat,name]=k.split("\u0000"),g=document.createElement("div");g.className="grp";
     const h=document.createElement("div");h.className="gh";const t=document.createElement("b");t.textContent=name;
     const sm=document.createElement("small");sm.textContent=cat+' · '+rs.length+tr(' ตัว',' fish');
-    const cp=btn(textOf("Copy"),"",async()=>{const text=`${name} (${cat})\n`+rs.filter(r=>r.status!=="cancelled").map(r=>`${r.folder}: ${r.fish_code} ${r.marking||""}`).join("\n");try{await navigator.clipboard.writeText(text);cp.textContent=textOf("Copied ✓")}catch(e){prompt("Copy:",text)}});
+    const cp=btn(textOf("Copy"),"",async()=>{const text=`${name} (${cat})\n`+allRows.filter(r=>r.catalog_key===cat&&r.reserved_by===name).filter(r=>r.status!=="cancelled").map(r=>`${r.folder?.startsWith('tqh33-')?'':r.folder+' • '}${r.fish_code} ${r.marking||""}`).join("\n");try{await navigator.clipboard.writeText(text);cp.textContent=textOf("Copied ✓")}catch(e){prompt("Copy:",text)}});
     h.append(t,sm,cp);g.appendChild(h);
     rs.forEach(r=>{
       const row=document.createElement("div");row.className="row";const th=thumb(r);if(th)row.appendChild(th);
       const info=document.createElement("div");info.className="info";
       const b=document.createElement("b");b.textContent=r.fish_code||r.code_key;const st=document.createElement("span");st.className="st "+r.status;st.textContent=statusName(r.status);b.appendChild(st);
-      const d1=document.createElement("div");d1.textContent=[r.folder,r.marking&&"Marking • "+r.marking].filter(Boolean).join(" · ");const d2=document.createElement("div");d2.textContent=new Date(r.created_at).toLocaleString();
+      const d1=document.createElement("div");d1.textContent=[r.folder?.startsWith("tqh33-")?"":r.folder,r.marking&&"Marking • "+r.marking].filter(Boolean).join(" · ");const d2=document.createElement("div");d2.textContent=new Date(r.created_at).toLocaleString();
       info.append(b,d1,d2);row.appendChild(info);
       const a=document.createElement("div");a.className="acts";
       if(r.qh3_job)a.append(btn(textOf("View job"),null,()=>window.openJob(r.qh3_job)));
@@ -510,7 +651,7 @@ function toast(o){
     try{new Notification(tr('การจองใหม่ · ','New reservation · ')+o.name,{body:`${o.catalog} · ${o.items.length}${tr(' ตัว • ',' fish: ')}${codes}`})}catch(e){}}}
 function showOrder(o){
   $("#fc").value=[...$("#fc").options].some(x=>x.value===o.catalog)?o.catalog:"";
-  $("#q").value=o.name;$("#fs").value="all";render();window.scrollTo(0,0)}
+  $("#q").value=o.name;$("#fs").value="all";window.view34("bookings");render();window.scrollTo(0,0)}
 function drawNotif(prev){
   const list=$("#nlist");list.innerHTML="";const os=orders().slice(0,100);
   if(!os.length){list.innerHTML='<div class="empty">'+tr("ยังไม่มีรายการจอง","No reservations yet")+'</div>';return}
@@ -565,14 +706,101 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
  const api=async(op,p={})=>{const {data,error}=await sb.rpc("qh3_admin",{op,p});if(error)throw error;return data};
  let data={jobs:[],customers:[],busy:[]},current=null,epoch=0;
  const makeEl=(tag,t)=>{const el=document.createElement(tag);el.textContent=t;return el};
+ let route34='home',jobPage=0,jobSize=10,clientPage=0,tab34=0,fishPage=0;
+ const icons34=['M3 10l9-7 9 7v11h-7v-7h-4v7H3Z','M3 5h18v14H3ZM3 16l5-5 5 5 3-3 5 5M16 9h.1','M12 4v16M4 12h16','M5 4h14v17H5zM9 9h6M9 13h6M9 17h3','M3 6h18M3 12h18M3 18h18'];
+ const nav34=$("#nav34");
+ const svg34=(i)=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons34[i]+'"/></svg>';
+ function navigate34(to){
+   if(to==='album')return $("#album33").click();
+   if(to==='new')return $("#draft").click();
+   route34=to;
+   if(to!=='detail')current=null;
+   $("#share").hidden=to!=='detail'||!$("#url3").value;
+   $("#notice").textContent='';
+   for(const n of document.querySelectorAll('[data-view34]'))n.hidden=!n.dataset.view34.split(' ').includes(to);
+   nav34.querySelectorAll('button').forEach(n=>n.setAttribute('aria-current',String(n.dataset.to===(to==='detail'?'jobs':to==='bookings'?'more':to))));
+   if(to==='bookings')render();
+   if(to==='more')$("#account34").textContent=$("#who").textContent;
+   if(to==='more')clients34();
+   if(to==='jobs'||to==='home')drawJobs();
+   window.scrollTo(0,0)
+ }
+ window.view34=navigate34;
+ function page34(host,n,index,size,go,resize){
+   const pages=Math.max(1,Math.ceil(n/size));host.className='pager34';host.replaceChildren();
+   if(pages>1){
+    const prev=btn('‹','',()=>go(index-1)),next=btn('›','',()=>go(index+1));
+    prev.disabled=index===0;next.disabled=index===pages-1;prev.ariaLabel=tr('ก่อนหน้า','Previous');next.ariaLabel=tr('ถัดไป','Next');
+    host.append(prev,makeEl('span',(index+1)+' / '+pages),next)
+   }
+   if(resize&&n>10){const s=makeEl('select','');for(const v of [10,25,50])s.add(new Option(v+tr(' ต่อหน้า',' per page'),v));s.value=size;s.onchange=()=>resize(+s.value);host.append(s)}
+ }
+ function clients34(){
+  const q=$("#clientQ34").value.trim().toLowerCase(),cs=data.customers.filter(c=>c.toLowerCase().includes(q)),host=$("#clients34");
+  host.replaceChildren();for(const c of cs.slice(clientPage*10,clientPage*10+10))host.append(btn(c,'job34',()=>{jobs34('all',c)}));
+  page34($("#cp34"),cs.length,clientPage,10,i=>{clientPage=i;clients34()})
+ }
+ $("#clientQ34").oninput=()=>{clientPage=0;clients34()};
+ function jobs34(status='open',q=''){
+  $("#jq").value=q;$("#jfilter").value=status;jobPage=0;navigate34('jobs')
+ }
+ function metrics34(){
+  const open=data.jobs.filter(j=>!j.closed).length;
+  const pending=ROWS.filter(x=>x.status==='reserved').length;
+  $("#counts").replaceChildren(...[[open,tr('งานเปิด','Open jobs'),()=>jobs34()],[pending,tr('รอยืนยัน (ตัว)','Pending fish'),()=>{$("#fs").value='reserved';$("#fc").value=$("#q").value='';navigate34('bookings')}],[data.jobs.length-open,tr('ปิดงานแล้ว','Closed jobs'),()=>jobs34('closed')]].map(([n,label,fn])=>{
+   const b=btn('','',fn);b.append(makeEl('span',label),makeEl('strong',n));return b
+  }))
+ }
+ window.metrics34=metrics34;
  function drawJobs(){
-  const list=$("#joblist"),q=$("#jq").value.trim().toLowerCase(),status=$("#jfilter").value;
-  list.replaceChildren();
-  const n=data.jobs.filter(j=>!j.closed).length;
-  $("#counts").textContent=tr('เปิดอยู่ ','Open ')+n+tr(' งาน · ปิดแล้ว ',' · Closed ')+(data.jobs.length-n)+tr(' งาน · ลูกค้า ',' · Customers ')+data.customers.length+tr(' ราย','');
-  for(const j of data.jobs)if((status==='all'||(j.closed?'closed':'open')===status)&&(j.label+' '+j.customer).toLowerCase().includes(q))
-   list.append(btn(j.label+'  ·  '+j.customer+'  /  '+j.currency+(j.closed?tr('  ·  ปิดแล้ว','  ·  Closed'):''),'',()=>safe(()=>detail(j.id))));
-  if(!list.children.length)list.textContent=textOf('ไม่มีงานที่ตรงกัน');
+  metrics34();if(route34==='more')clients34();
+  const q=$("#jq").value.trim().toLowerCase(),filter=$("#jfilter").value;
+  const js=data.jobs.filter(j=>(filter==='all'||filter===(j.closed?'closed':'open'))&&(j.label+' '+j.customer).toLowerCase().includes(q));
+  const row=j=>{
+   const b=btn('','job34',()=>window.openJob(j.id));
+   const desc=makeEl('span','');desc.append(makeEl('b',j.label),makeEl('small',j.customer+' · '+j.currency));
+   b.append(desc,makeEl('em',j.closed?tr('ปิดแล้ว','Closed'):tr('เปิดอยู่','Open')),makeEl('span','›'));b.classList.toggle('done34',!!j.closed);return b
+  };
+  const fill=(n,arr)=>n.replaceChildren(...(arr.length?arr.map(row):[makeEl('p',tr('ไม่มีงานที่ตรงกัน','No matching jobs'))]));
+  fill($("#recent34"),data.jobs.slice(0,5));jobPage=Math.min(jobPage,Math.max(0,Math.ceil(js.length/jobSize)-1));
+  fill($("#joblist"),js.slice(jobPage*jobSize,(jobPage+1)*jobSize));
+  page34($("#jp34"),js.length,jobPage,jobSize,i=>{jobPage=i;drawJobs();window.scrollTo(0,0)},v=>{jobPage=0;jobSize=v;drawJobs()});
+  const sel=$("#jump34");sel.replaceChildren(new Option(tr('เลือกงาน','Select job')+' · '+js.length,''));
+  for(const j of js)sel.add(new Option(j.label+' · '+j.customer,j.id))
+ }
+ $("#jump34").onchange=e=>{if(e.target.value)window.openJob(e.target.value)};
+ $("#allJobs34").onclick=()=>jobs34('all');
+ $("#back34").onclick=()=>navigate34('jobs');
+ $("#reserv34").onclick=()=>navigate34('bookings');
+ $("#bookBack34").onclick=()=>navigate34('more');
+ $("#new34").onclick=()=>$("#draft").click();
+ $("#media34").onclick=()=>$("#album33").click();
+ nav34.querySelectorAll('button').forEach((b,i)=>{b.insertAdjacentHTML('afterbegin',svg34(i));b.onclick=()=>navigate34(b.dataset.to)});
+ navigate34('home');
+ function tabs34(panel,lines,history,d){
+  const summary=panel.querySelector('.summary33'),groups=[...summary.children].slice(2);
+  const tabs=makeEl('div',''),filters=makeEl('div',''),holder=makeEl('div',''),pager=makeEl('div','');
+  tabs.className='tabs34';filters.className='tools34';
+  const search=makeEl('input',''),variety=makeEl('select','');search.type='search';search.placeholder=tr('รหัสปลา / Marking','Fish code / Marking');
+  variety.add(new Option(tr('ทุกสายพันธุ์','All varieties'),''));
+  for(const v of new Set(d.items.map(x=>x.variety)))variety.add(new Option(v,v));
+  filters.append(search,variety);
+  const empty=makeEl('p',tr('ไม่มีรายการ','No entries'));
+  panel.append(tabs,filters,holder,pager,empty);
+  function paintTab(){
+    [...tabs.children].forEach((b,i)=>b.setAttribute('aria-pressed',String(i===tab34)));
+    history.hidden=tab34!==2;history.open=true;
+    const q=search.value.trim().toLowerCase();
+    const found=lines.filter((l,i)=>{const x=d.items[i];return (!variety.value||variety.value===x.variety)&&[x.code,x.marking,x.variety].join(' ').toLowerCase().includes(q)});
+    const set=tab34===0?found:tab34===1?groups:[...history.children].slice(1);
+    fishPage=Math.min(fishPage,Math.max(0,Math.ceil(set.length/10)-1));
+    filters.hidden=tab34!==0;empty.hidden=!!set.length;
+    if(tab34===2)set.forEach((el,i)=>el.hidden=Math.floor(i/10)!==fishPage);
+    holder.replaceChildren(...(tab34===2?[history]:set.slice(fishPage*10,fishPage*10+10)));
+    page34(pager,set.length,fishPage,10,i=>{fishPage=i;paintTab();tabs.scrollIntoView({block:'start'})})
+  }
+  for(const [i,t] of [tr('รายการปลา','Fish'),tr('การจอง','Bookings')+' · '+groups.length,tr('ประวัติ','History')].entries())tabs.append(btn(t,'',()=>{tab34=i;fishPage=0;paintTab()}));
+  groups.forEach(n=>n.remove());search.oninput=variety.onchange=()=>{fishPage=0;paintTab()};paintTab()
  }
  async function safe(fn){try{notice('');await fn()}catch(e){notice(e.message||String(e))}}
  function busy(){
@@ -596,13 +824,13 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
   if(pushJob&&data.jobs.some(x=>x.id===pushJob)){
     const target=pushJob;pushJob=null;
     const u=new URL(location.href);u.searchParams.delete('job');history.replaceState(null,'',u);
-    await detail(target);$("#detail").scrollIntoView();return
+    await detail(target);window.scrollTo(0,0);return
   }
   if(current)await detail(current)
  }
- window.openJob=id=>safe(async()=>{await detail(id);$("#detail").scrollIntoView()});window.qhLoad=()=>safe(refresh);
+ window.openJob=id=>safe(async()=>{await detail(id);window.scrollTo(0,0)});window.qhLoad=()=>safe(refresh);
  $("#reloadJobs").onclick=window.qhLoad;
- $("#jq").oninput=$("#jfilter").onchange=drawJobs;
+ $("#jq").oninput=$("#jfilter").onchange=()=>{jobPage=0;drawJobs()};
  $("#addCust").onclick=()=>safe(async()=>{const customer=$("#custName").value.trim();if(!customer)return;await api('customer',{customer});$("#custName").value='';await refresh();notice(tr('เพิ่มลูกค้าแล้ว • ','Customer added • ')+customer)});
  function share(url,token,job){$("#share").dataset.job=job;$("#url3").value=window.TQH.customer+'offer.html#'+token;$("#share").hidden=false;$("#copy3").textContent=textOf('คัดลอกลิงก์')}
  $("#copy3").onclick=()=>safe(async()=>{await navigator.clipboard.writeText($("#url3").value);$("#copy3").textContent=textOf('คัดลอกแล้ว')});
@@ -636,7 +864,7 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
   const sell=btn(tr('ขายที่เลือก','Sell selected'),'go',()=>change('sold',picked()));
   const cancel=btn(tr('ยกเลิกที่เลือก','Cancel selected'),'no',()=>change('cancel',picked()));
   function update(){
-   const p=picked(),n=p.length;
+   const p=picked(),n=p.length;actions.hidden=!n;sell.hidden=cancel.hidden=p[0]?.state!=='reserved';
    book.textContent=p[0]?.state==='reserved'?tr('เลือกแล้ว ','Selected ')+n:tr('จองแทน ','Book ')+n+' • '+j.currency+' '+total(p).toFixed(2);
    book.disabled=!n||p.some(x=>x.state!=='offered');sell.disabled=cancel.disabled=!n||p.some(x=>x.state!=='reserved');
    for(const [x,c] of checks)c.disabled=n>0&&x.state!==p[0].state;
@@ -647,7 +875,7 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
    if(!confirm([title,j.label,set.length+' • '+j.currency+' '+total(set).toFixed(2),set.map(x=>x.marking+' / '+x.code).join(', ')].join('\n')))return;
    safe(async()=>{await v33(op,{job:j.id,items:set.map(({code,booking})=>({code,booking}))});await refresh();await load()})
   }
-  if(!j.closed){actions.append(book,sell,cancel,clear);box.append(actions)}
+  if(!j.closed)actions.append(book,sell,cancel,clear);box.append(actions)
   const marks=new Map();
   for(const x of [...r,...sold]){const m=x.marking||'—';if(!marks.has(m))marks.set(m,[]);marks.get(m).push(x)}
   for(const [m,all] of marks){
@@ -681,11 +909,11 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
   try{await fn()}catch(e){alog.textContent=e.message||'Error'}finally{working=false;$("#controls33").disabled=false}
  }
  modal.oncancel=e=>{if(working)e.preventDefault()};
- $("#album33").onclick=()=>{modal.showModal();work33(async()=>{await refresh();await list33();alog.textContent=''})};
+ $("#album33").onclick=()=>{focus34="";archived34=false;$('#albumState34').value='';albumPage=0;aq.value="";modal.showModal();work33(async()=>{await refresh();await list33();alog.textContent=''})};
  $("#close33").onclick=()=>modal.close();
  $("#create33").onclick=()=>work33(async()=>{
   const title=$("#title33").value.trim();if(!title)throw Error(tr('กรอกชื่ออัลบั้ม','Enter album name'));
-  await v33('create',{title});$("#title33").value='';await list33();alog.textContent=tr('สร้างแล้ว เลือกไฟล์ด้านล่าง','Created. Select files below')
+  await v33('create',{title});archived34=false;$("#albumState34").value="";aq.value='';albumPage=0;$('#createBox34').open=false;$("#title33").value='';await list33();alog.textContent=tr('สร้างแล้ว เลือกไฟล์ด้านล่าง','Created. Select files below')
  });
  async function list33(){
   const next=await v33('albums');
@@ -693,36 +921,103 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
     if(!rows.some(r=>r.on.checked||r.price.value||r.size.value)){loaded=false;rows=[];stock.replaceChildren()}
     else note(tr('อัลบั้มเปลี่ยนแล้ว โหลดคลังใหม่เพื่อดูข้อมูลล่าสุด','Albums changed. Reload fish library to update your draft.'))
   }
-  albums=next;cards.replaceChildren();
-  if(!albums.length)cards.textContent=tr('สร้างอัลบั้มแรกด้านบน โฟลเดอร์เดิมเลือกได้ที่สร้างงาน','Create your first album above. Legacy folders remain in New offer.');
-  for(const a of albums){
-   const f=a.folder,active=a.state==='active',box=makeEl('section',''),bar=makeEl('div','');
-   const locked=n=>data.busy.includes(norm(n.replace(/\.[^.]+$/,'')));
-   const avail=a.files.filter(n=>!a.sold.includes(n)&&!locked(n));
-   box.className='summary33';bar.className='bar33';
-   box.append(makeEl('strong',albumLabel(f)),makeEl('p',(active?'':a.state+' • ')+tr('ทั้งหมด ','Total ')+a.files.length+tr(' • พร้อม ',' • Available ')+(active?avail.length:0)+tr(' • ติดงาน ',' • Locked ')+a.files.filter(n=>locked(n)&&!a.sold.includes(n)).length+tr(' • ขายแล้ว ',' • Sold ')+a.sold.length),bar);
-   const act=(label,fn)=>bar.append(btn(label,'',()=>work33(async()=>{await fn();await list33();alog.textContent=tr('อัปเดตแล้ว','Updated')})));
-   if(active){
-    const input=makeEl('input','');input.type='file';input.multiple=true;input.accept='.jpeg,.jpg,.png,.webp,.gif,.avif,.mp4,.webm,.mov,.m4v';
-    input.onchange=()=>chooseCodes(a,input);
-    bar.append(input);
-    if(a.pending.length)act(tr('ส่งต่อไฟล์ค้าง ','Publish pending ')+a.pending.length,()=>edge33('publish',f));
-    if(avail.length)bar.append(btn(tr('สร้างงานจากอัลบั้ม','Create offer'),'',async()=>{
-     if(rows.some(r=>r.on.checked||r.price.value||r.size.value)&&!confirm(tr('ล้างรายการร่างเดิม?','Discard current draft items?')))return;
-     modal.close();stock.replaceChildren();rows=[];loaded=false;$("#findFish").value='';await $("#draft").onclick();
-     if(loaded&&rows.some(r=>r.folder===f)){$("#group32").value=f;filter();$("#all32").click()}
-    }));
+  albums=next;paintAlbums()
+ }
+ let archived34=false,albumPage=0,albumSize=10,focus34='',albumFilter='',albumQuery='';
+ const aq=$("#aq34"),quick=$("#quick34");
+ function active34(old){
+  $('#albumState34').value='';archived34=old;albumPage=0;focus34='';albumFilter='';aq.value='';paintAlbums()
+ }
+ $("#active34").onclick=()=>active34(false);$("#old34").onclick=()=>active34(true);
+ aq.oninput=()=>{albumPage=0;paintAlbums()};
+ $("#albumState34").onchange=()=>{albumPage=0;paintAlbums()};quick.onchange=()=>{const a=albums.find(x=>x.folder===quick.value);quick.value='';if(a)pick34(a)};
+ function pick34(a){
+  const input=makeEl('input','');input.type='file';input.multiple=true;input.accept='.jpeg,.jpg,.png,.webp,.gif,.avif,.mp4,.webm,.mov,.m4v';
+  input.onchange=()=>chooseCodes(a,input);input.click()
+ }
+ const isLocked34=n=>data.busy.includes(norm(n.replace(/\.[^.]+$/,'')));
+ function state34(a,n){return a.sold.includes(n)?'sold':isLocked34(n)?'busy':'free'}
+ const stateLabel34=s=>s==='sold'?tr('ขายแล้ว','Sold'):s==='busy'?tr('ติดงาน','Locked'):tr('พร้อม','Available');
+ async function start34(f,selected){
+  if(rows.some(r=>r.on.checked||r.price.value||r.size.value)&&!confirm(tr('ล้างรายการร่างเดิม?','Discard current draft items?')))return;
+  modal.close();stock.replaceChildren();rows=[];loaded=false;$("#findFish").value='';await $("#draft").onclick();
+  if(loaded&&rows.some(r=>r.folder===f)){
+   $("#group32").value=f;filter();
+   for(const r of visible())r.on.checked=!selected||selected.has(r.file);
+   count();if(selected&&batch().length!==selected.size)note(tr('สถานะปลาเปลี่ยน กรุณาตรวจจำนวน','Availability changed. Check the selection.'))
+  }
+ }
+ function gallery34(a){
+   focus34=a.folder;const selected=new Set(),active=a.state==='active';
+   $("#albHome34").hidden=true;cards.replaceChildren();$("#ap34").replaceChildren();
+   const top=makeEl('div',''),search=makeEl('input',''),grid=makeEl('div',''),filter=makeEl('select',''),page=makeEl('div','');
+   top.className='tools34';grid.className='grid34';
+   const offer=btn('','go',()=>start34(a.folder,selected));
+   const back=btn(tr('‹ อัลบั้ม','‹ Albums'),'',()=>{focus34='';paintAlbums()});
+   top.append(back);if(active)top.append(btn(tr('＋ เพิ่มรูป','＋ Upload'),'',()=>pick34(a)),offer);
+   search.type='search';search.placeholder=tr('ค้นหารหัสปลา','Search fish codes');
+   filter.add(new Option(tr('ทั้งหมด','All')+' · '+a.files.length,''));
+   for(const st of ['free','busy','sold'])filter.add(new Option(stateLabel34(st)+' · '+a.files.filter(n=>state34(a,n)===st).length,st));
+   const tool=makeEl('div','');tool.className='tools34';tool.append(search,filter);
+   cards.append(top,makeEl('h3',albumLabel(a.folder)),tool,grid,page);modal.scrollTop=0;
+   let idx=0;
+   function update(){offer.disabled=!selected.size;offer.textContent=tr('สร้างงาน','Offer')+' ('+selected.size+')'}
+   function show(){
+    const set=a.files.filter(n=>(!filter.value||state34(a,n)===filter.value)&&norm(n).includes(norm(search.value)));
+    grid.replaceChildren();
+    for(const file of set.slice(idx*albumSize,(idx+1)*albumSize)){
+     const st=state34(a,file),card=makeEl('label',''),check=makeEl('input',''),pic=thumb({base_url:base,folder:a.folder,file});
+     card.className='tile34';check.type='checkbox';check.checked=selected.has(file);
+     if(pic.tagName==='VIDEO'){pic.controls=true;pic.playsInline=true}
+     if(active&&st==='free')card.append(check);
+     check.onchange=()=>{if(check.checked)selected.add(file);else selected.delete(file);update()};
+     card.append(pic,makeEl('b',file.replace(/\.[^.]+$/,'')),makeEl('small',active||st==='sold'?stateLabel34(st):tr('เก็บแล้ว','Archived')));grid.append(card)
+    }
+    if(!set.length)grid.textContent=tr('ไม่มีรูปที่ตรงกัน','No matching media');
+    page34(page,set.length,idx,albumSize,i=>{idx=i;show();modal.scrollTop=0});update()
+   }
+   search.oninput=filter.onchange=()=>{idx=0;show()};show()
+ }
+ function paintAlbums(){
+  aq.placeholder=tr('ค้นหาอัลบั้มหรือรหัสปลา','Album or fish code');
+  $("#albumState34").hidden=archived34;
+  const focus=albums.find(a=>a.folder===focus34);
+  if(focus)return gallery34(focus);
+  $("#albHome34").hidden=false;
+  cards.replaceChildren();const active=albums.filter(a=>a.state==='active');
+  $("#active34").textContent=tr('ใช้งาน','Active')+' · '+active.length;
+  $("#old34").textContent=tr('เก็บแล้ว','Archived')+' · '+(albums.length-active.length);
+  $("#active34").setAttribute('aria-pressed',String(!archived34));$("#old34").setAttribute('aria-pressed',String(archived34));
+  quick.replaceChildren(new Option(tr('＋ เพิ่มรูปในอัลบั้มเดิม','＋ Upload to album'),''));
+  for(const a of active)quick.add(new Option(albumLabel(a.folder),a.folder));
+  const q=aq.value.trim().toLowerCase(),filtered=albums.filter(a=>(a.state!=='active')===archived34&&(archived34||!$("#albumState34").value||a.files.some(n=>state34(a,n)===$("#albumState34").value))&&(a.title.toLowerCase().includes(q)||a.files.some(n=>n.toLowerCase().includes(q))));
+  albumPage=Math.min(albumPage,Math.max(0,Math.ceil(filtered.length/albumSize)-1));
+  page34($("#ap34"),filtered.length,albumPage,albumSize,i=>{albumPage=i;paintAlbums();modal.scrollTop=0},v=>{albumSize=v;albumPage=0;paintAlbums()});
+  if(!filtered.length)cards.textContent=tr('ไม่พบอัลบั้ม','No albums found');
+  for(const a of filtered.slice(albumPage*albumSize,(albumPage+1)*albumSize)){
+    const f=a.folder,box=makeEl('section',''),bar=makeEl('div',''),menu=makeEl('details',''),info=btn('','albumInfo34',()=>gallery34(a));
+    box.className='albumRow34';bar.className='bar33';menu.append(makeEl('summary','⋮'),bar);menu.firstChild.ariaLabel=tr('จัดการ','Manage');
+    menu.ontoggle=()=>{if(menu.open)for(const m of cards.querySelectorAll('details'))if(m!==menu)m.open=false};
+    const photo=a.files.find(n=>!VID.test(n))||a.files[0],cover=photo?thumb({base_url:base,folder:f,file:photo}):makeEl('span','—');
+    if(cover.tagName==='VIDEO')cover.preload='metadata';
+    cover.onerror=()=>cover.replaceWith(makeEl('small',tr('รอรูป','Preview')));
+    const desc=makeEl('span',''),free=a.files.filter(n=>state34(a,n)==='free').length;
+    desc.append(makeEl('b',a.title),makeEl('small',new Date(a.created).toLocaleDateString('en-GB')+' · '+f.slice(-5)+(a.pending.length?tr(' • ค้างส่ง ',' • Pending ')+a.pending.length:'')),makeEl('small',tr('รวม ','Total ')+a.files.length+(archived34?'':tr(' · พร้อม ',' · Free ')+free+tr(' · ติดงาน ',' · Locked ')+(a.files.length-free-a.sold.length))+tr(' · ขาย ',' · Sold ')+a.sold.length));
+    info.append(cover,desc);box.append(info,menu);
+    const act=(label,fn)=>bar.append(btn(label,'',()=>work33(async()=>{await fn();await list33();alog.textContent=tr('อัปเดตแล้ว','Updated')})));
+    bar.append(btn(tr('ดูรูป','Gallery'),'',()=>gallery34(a)));
+    if(a.state==='active'){
+      const input=makeEl('input','');input.type='file';input.multiple=true;input.hidden=true;input.accept='.jpeg,.jpg,.png,.webp,.gif,.avif,.mp4,.webm,.mov,.m4v';input.onchange=()=>chooseCodes(a,input);
+      bar.append(input,btn(tr('เพิ่มรูป / วิดีโอ','Upload files'),'',()=>input.click()));
+      if(a.pending.length)act(tr('ส่งต่อไฟล์ค้าง','Publish pending'),()=>edge33('publish',f));
+      if(free)bar.append(btn(tr('สร้างงานจากอัลบั้ม','Create offer'),'',()=>start34(f)));
     act(tr('เปลี่ยนชื่อ','Rename'),async()=>{const title=prompt(tr('ชื่ออัลบั้ม','Album title'),a.title)?.trim();if(title)await v33('rename',{folder:f,title})});
     act(tr('เก็บเข้าคลัง','Archive'),async()=>{if(confirm(tr('ซ่อนจากรายการเสนอขาย?','Hide from new offers?')))await v33('archive',{folder:f})});
    }else{
     if(a.state==='archived')act(tr('คืนอัลบั้ม','Restore'),()=>v33('restore',{folder:f}));
     if(!a.used)act(tr('ลบอัลบั้ม','Delete album'),async()=>{if(prompt(tr('ลบไฟล์จาก GitHub พิมพ์ชื่อเพื่อยืนยัน ','Remove files from GitHub. Type the title ')+a.title)===a.title)await edge33('delete',f)});
    }
-   const details=makeEl('details','');details.append(makeEl('summary',tr('ดูไฟล์','View files')+' • '+f));
-   details.ontoggle=()=>{if(details.open&&details.childElementCount===1)for(const file of a.files){
-    const line=makeEl('div','');line.className='bar33';line.append(thumb({base_url:base,folder:f,file}),makeEl('span',file+' • '+(a.sold.includes(file)?statusName('sold'):locked(file)?tr('ล็อก','Locked'):tr('ว่าง','Free'))));details.append(line)
-   }};
-   box.append(details);cards.append(box)
+   cards.append(box)
   }
  }
  function chooseCodes(a,input){
@@ -734,7 +1029,7 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
   modal.addEventListener('close',()=>dlg.close(),{once:true,signal:(()=>{const ac=new AbortController();dlg.addEventListener('close',()=>ac.abort());return ac.signal})()});
   const head=makeEl('div',''),list=makeEl('div',''),foot=makeEl('div',''),status=makeEl('small','');
   head.className='codeHead';foot.className='codeFoot';
-  head.append(makeEl('b',tr('ตั้งรหัสปลาก่อนอัปโหลด','Set fish codes')),makeEl('small',albumLabel(a.folder)),makeEl('small',tr('กรอกรหัสอย่างเดียว เช่น RH01 ระบบเก็บนามสกุลเดิม','Enter a code only, e.g. RH01. The file extension stays the same.')));
+  head.append(makeEl('small',tr('GitHub สาธารณะ • 8 MB ต่อไฟล์','Public GitHub • 8 MB per file')),makeEl('b',tr('ตั้งรหัสปลาก่อนอัปโหลด','Set fish codes')),makeEl('small',albumLabel(a.folder)),makeEl('small',tr('กรอกรหัสอย่างเดียว เช่น RH01 ระบบเก็บนามสกุลเดิม','Enter a code only, e.g. RH01. The file extension stays the same.')));
   const series=makeEl('input','');series.placeholder=tr('รหัสเริ่มต้น เช่น RH01','First code e.g. RH01');series.maxLength=80;
   const tools=makeEl('div','');tools.className='bar33';
   const seq=btn(tr('ใส่เลขเรียง','Number files'),'',()=>{
@@ -826,9 +1121,11 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
  }
  let cached=null;async function detail(id,local=false){
   if($("#share").dataset.job!==id){$("#share").hidden=true;$("#url3").value=""}
+  if(current!==id||!cached||cached.id!==id){tab34=0;fishPage=0}
+  if(route34!=='detail')navigate34('detail');
   current=id;const j=data.jobs.find(a=>a.id===id);if(!j)return;
   if(j.closed){$("#share").hidden=true;$("#url3").value=""}
-  $("#detail").replaceChildren();
+  if(!local)$("#detail").replaceChildren();
   const d=local?cached.d:await api('detail',{job:id});if(id!==current)return;cached={id,d};d.items.forEach(x=>knownFolders.add(x.folder.startsWith("tqh33-")?x.variety:x.folder));
   const panel=$("#detail"),pending=d.items.filter(x=>x.state==='reserved');
   panel.replaceChildren(makeEl('h3',j.label+' · '+j.customer+' / '+(j.closed?textOf('ปิดแล้ว'):tr('ค้างจอง ','Pending ')+pending.length+tr(' ตัว',''))));
@@ -858,7 +1155,7 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
     await api('close',{job:id});$("#share").hidden=true;$("#url3").value='';await refresh();notice(textOf('ปิดงานแล้ว'))
    })))
   }
-  const check33=groups33(j,d,panel);
+  const lines34=[],check33=groups33(j,d,panel);
   for(const x of d.items){
    const line=makeEl('div','');line.className='fishLine';
    check33(x,line);const media=thumb({base_url:j.base,folder:x.folder,file:x.file});if(media)line.append(media);
@@ -869,11 +1166,11 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
      if(!confirm(title+' • '+j.label+' • '+x.code+(op==='cancel'?tr(' ยังคงล็อกไว้ในงานเดิม',' • Fish stays locked to this job'):tr(' ยืนยันขายแล้ว?',' • Confirm sale?'))))return;
      await api(op,{job:id,code:x.code,booking:x.booking});await refresh();await load()
     })));
-   panel.append(line)
+   lines34.push(line)
   }
   const history=makeEl('details','');history.append(makeEl('summary',tr('ประวัติ • ','History • ')+d.events.length));
   for(const e of d.events)history.append(makeEl('small',[new Date(e.at).toLocaleString(),eventName(e.action),e.code,e.marking,e.actor||textOf('Customer link')].filter(Boolean).join(' · ')));
-  panel.append(history)
+  tabs34(panel,lines34,history,d)
  }
 
  const panel=$("#offers"), frame=$("#sample"), stock=$("#stock"), market=$("#market");
