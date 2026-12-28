@@ -506,16 +506,17 @@ function openNotif(){
 $("#bell").onclick=openNotif;$("#nclose").onclick=()=>$("#nt").close();
 $("#nsound").onchange=e=>{SOUND=e.target.checked;try{localStorage.setItem("adm_sound",SOUND?"1":"0")}catch(_){}if(SOUND)beep()};
 $("#ndesk").onclick=async()=>{
-  const st=await pushState();
   try{
+    if(Notification.permission==="default"&&await Notification.requestPermission()!=="granted"){syncNotifUI();return}
+    const st=await pushState();
     const reg=await navigator.serviceWorker.ready;
     if(st==="on"){const s=await reg.pushManager.getSubscription();if(s){await sb.from("push_subscriptions").delete().eq("endpoint",s.endpoint);await s.unsubscribe()}}
     else if(st==="off"){
-      const perm=await Notification.requestPermission();if(perm!=="granted"){syncNotifUI();return}
+      if(Notification.permission!=="granted")return;
       const s=(await reg.pushManager.getSubscription())||(await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlB64(VAPID_PUBLIC_KEY)}));
       const j=s.toJSON(),{data:{session}}=await sb.auth.getSession();
       const {error}=await sb.from("push_subscriptions").upsert({endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,user_id:session?session.user.id:null,user_agent:navigator.userAgent.slice(0,200)},{onConflict:"endpoint"});
-      if(error)alert(tr('บันทึกอุปกรณ์ไม่ได้ • ','Could not save this device: ')+error.message)}
+      if(error){await s.unsubscribe();throw error}}
   }catch(e){alert(tr('แจ้งเตือนผิดพลาด • ','Push error: ')+(e.message||e))}
   syncNotifUI()};
 ["q","fc","fs"].forEach(id=>$("#"+id).addEventListener(id==="q"?"input":"change",render));
@@ -548,10 +549,21 @@ if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(
    r.badge.textContent=r.on.disabled?tr(' • ล็อกแล้ว',' • Locked'):'';
   }count()
  }
+ let pushJob=new URL(location.href).searchParams.get("job");
+ if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',ev=>{
+  if(ev.data?.type!=='qh-open'||!/^[a-f0-9-]{36}$/i.test(ev.data.job))return;
+  pushJob=ev.data.job;
+  if(!$("#appView").hidden)safe(refresh)
+ });
  async function refresh(){
   const id=epoch,next=await api('list');if(id!==epoch||$("#appView").hidden)return;
   data=next;$("#customers").replaceChildren(...data.customers.map(c=>makeEl('option',c)));
   drawJobs();busy();
+  if(pushJob&&data.jobs.some(x=>x.id===pushJob)){
+    const target=pushJob;pushJob=null;
+    const u=new URL(location.href);u.searchParams.delete('job');history.replaceState(null,'',u);
+    await detail(target);$("#detail").scrollIntoView();return
+  }
   if(current)await detail(current)
  }
  window.openJob=id=>safe(async()=>{await detail(id);$("#detail").scrollIntoView()});window.qhLoad=()=>safe(refresh);
