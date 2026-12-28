@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="./config.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b2f4b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="QH Admin">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="robots" content="noindex,nofollow">
+<title>Qian Hu · Reservations (Admin)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f3f6f8;--surface:#fff;--ink:#14202b;--muted:#5d6b78;--line:#dbe2e8;--navy:#1b2f4b;--accent:#1d4ed8}
+@media (prefers-color-scheme:dark){:root{--bg:#0e151b;--surface:#16212a;--ink:#e8eef3;--muted:#93a2af;--line:#26343f;--navy:#3b5b86;--accent:#6d8ff0}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+header{background:var(--navy);color:#fff;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+header h1{font-size:17px;margin:0;flex:1;min-width:150px}header span{font-size:12px;opacity:.8}
+button{font:600 13px Inter,sans-serif;padding:7px 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+header button{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.wrap{max-width:900px;margin:auto;padding:14px 14px calc(60px + env(safe-area-inset-bottom,0px))}
+.login{max-width:360px;margin:calc(12vh + env(safe-area-inset-top,0px)) auto 0;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:10px}
+.login h2{margin:0}input,select{width:100%;padding:10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:15px Inter,sans-serif}
+.bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.bar input{grid-column:1/-1}
+.sum{color:var(--muted);font-size:13px;margin:6px 0 12px}
+.grp{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:14px;overflow:hidden}
+.gh{display:flex;gap:8px;align-items:center;padding:10px 12px;background:var(--bg);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.gh b{flex:1;min-width:140px}.gh small{color:var(--muted)}
+.row{display:flex;gap:10px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.th{width:68px;height:52px;border-radius:6px;object-fit:cover;background:#000;flex:none}
+.info{flex:1;min-width:0}.info b{font-size:16px}.info div{color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.st{display:inline-block;font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;margin-left:6px;color:#fff;background:#b45309}
+.st.sold{background:#15803d}.st.cancelled{background:#6b7280}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.acts .go{background:#15803d;border-color:#15803d;color:#fff}.acts .no{color:#b91c1c;border-color:#b91c1c}
+.err{color:#b91c1c;font-size:13px;min-height:18px}.empty{text-align:center;color:var(--muted);padding:40px}
+dialog{border:0;border-radius:14px;padding:0;background:var(--surface);color:var(--ink);width:min(460px,94vw)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.dl{padding:18px;display:grid;gap:12px}.dl h3{margin:0;font-size:18px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer;font-size:14px}
+.opt input{width:auto;margin-top:3px}.opt small{display:block;color:var(--muted);font-size:12px}
+.drow{display:flex;gap:8px}.drow button{flex:1}
+.drow .pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+#cd{width:min(680px,96vw)}
+.clist{max-height:52vh;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:0 10px}
+.cr{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.cr:last-child{border:0}
+.cr .fn{flex:1;min-width:0;font-size:13px;overflow-wrap:anywhere}
+.cr input{width:150px;flex:none}.cr.miss input{border-color:#b45309}
+.cr .tg{font-size:11px;font-weight:600;color:#b45309;white-space:nowrap}
+.cadd{display:flex;gap:8px;flex-wrap:wrap}.cadd input{flex:1;min-width:140px}
+.cmsg{font-size:13px;min-height:18px;color:#b91c1c}.cmsg.ok{color:#15803d}
+.note{background:var(--bg);border:1.5px solid #b45309;border-radius:10px;padding:10px;font-size:13px;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.note[hidden]{display:none}
+.bdg{background:#dc2626;color:#fff;border-radius:999px;font-size:11px;padding:0 6px;margin-left:4px}
+.bdg[hidden]{display:none}
+#toasts{position:fixed;top:calc(64px + env(safe-area-inset-top,0px));right:12px;z-index:50;display:grid;gap:8px;width:min(340px,92vw)}
+.toast{background:var(--surface);color:var(--ink);border:1.5px solid #15803d;border-left-width:6px;border-radius:10px;padding:10px 12px;box-shadow:0 6px 20px rgba(0,0,0,.25);font-size:13px;overflow-wrap:anywhere}
+.toast .ta{display:flex;gap:6px;margin-top:6px}
+#nt{width:min(560px,96vw)}
+.nlist{max-height:55vh;overflow:auto;display:grid;gap:8px}
+.ni{border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;gap:4px}
+.ni.new{border-color:#15803d;background:rgba(21,128,61,.08)}
+.ni small{color:var(--muted)}.ni .nc{font-size:13px;overflow-wrap:anywhere}.ni button{justify-self:start}
+.nb{background:#15803d;color:#fff;font-size:10px;font-weight:600;padding:1px 7px;border-radius:999px;margin-left:8px}
+@media(max-width:560px){.cr{flex-wrap:wrap}.cr input{width:100%}}
+@media(max-width:560px){.row{flex-wrap:wrap}.acts{width:100%;justify-content:flex-start}}
+#offers{padding:16px;max-height:94dvh;box-sizing:border-box}
+.offerHead,.fields,.fishLine{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.offerHead{justify-content:space-between;padding:10px 0}
+#offers p,#offers small{font-size:13px;line-height:1.6;color:var(--muted)}
+#offers h2{margin:6px 0 16px}
+#offers label{font-size:12px;display:block;min-width:0}
+#offers input:not([type=checkbox]),#offers select{display:block;padding:9px;border:1px solid var(--line);border-radius:8px;color:inherit;background:var(--surface);width:100%;margin-top:4px}
+.fields label{flex:1 1 150px}
+#stock{max-height:40vh;overflow:auto}
+.fishLine{border-top:1px solid var(--line);padding:10px 0}
+.fishLine label:first-child{flex:1 1 180px;overflow-wrap:anywhere;font-weight:600}
+.fishLine label:nth-child(2),.fishLine label:nth-child(3){width:96px}
+#offers .fishLine[hidden],#sample[hidden]{display:none}
+#see,#draft{background:#11665f;color:white;border:none;padding:10px 15px}
+#offers #feedback{color:var(--ink);font-weight:600}
+.login[hidden]{display:none}#offers input[type=checkbox]{width:auto;accent-color:#11665f}#offers .fishLine label{overflow-wrap:anywhere}
+#desk{background:var(--surface);padding:16px;border-radius:16px;border:1px solid var(--line);margin:14px 0;overflow-wrap:anywhere}
+#desk .fields{flex-wrap:nowrap;gap:7px;margin:10px 0}
+#desk .fields>*{width:auto;min-width:0}
+#desk .fields input{flex:1}
+#desk .fields button{flex-shrink:0}
+#desk button,#offers button,#confirm3 button{min-height:42px}
+#joblist{max-height:210px;overflow:auto}
+#joblist button{display:block;text-align:left;width:100%;margin:5px 0}
+#counts,#share{padding:13px;background:var(--bg);border-radius:10px;font-size:14px}
+#notice,#feedback{color:var(--accent);white-space:pre-wrap}
+#detail .fishLine>span{flex:1 1 165px}
+#detail small{display:block;overflow-wrap:anywhere}
+#offers{width:min(960px,96vw)}
+#confirm3{padding:20px;width:min(420px,92vw);overflow-wrap:anywhere}
+#offers .fishLine input[type=checkbox]{width:18px;height:18px;vertical-align:middle}
+#offers .fishLine img,#offers .fishLine video{width:68px;height:54px;object-fit:contain}
+#stock .fishLine label:first-child{flex:1 1 135px}
+#stage{color:var(--accent)}
+#stock .fishLine:has(input:disabled){opacity:.55}
+#publish{background:#106658;color:white}
+#offers #sample{height:60dvh!important}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+<div id="loginView" class="login" hidden>
+  <h2>Admin login</h2>
+  <div id="iosHint" hidden style="font-size:13px;color:var(--muted);background:var(--bg);border:1px dashed var(--line);border-radius:8px;padding:8px">iPhone: to install this app, open this page in <b>Safari</b>, tap the Share button, then <b>Add to Home Screen</b>.</div>
+  <input id="em" type="email" placeholder="Email" autocomplete="username">
+  <input id="pw" type="password" placeholder="Password" autocomplete="current-password">
+  <div class="err" id="lerr"></div>
+  <button id="lgo" style="background:var(--navy);color:#fff;border-color:var(--navy)">Log in</button>
+</div>
+<div id="appView" hidden>
+  <header><h1>Reservations</h1><span id="who"></span><button id="bell" aria-label="Notifications">🔔<span class="bdg" id="bn" hidden>0</span></button><button id="oc">Org Codes</button><button id="refresh">Refresh</button><button id="logout">Log out</button></header>
+  <div class="wrap">
+    <section id="desk">
+<div class="offerHead"><strong>THAI QIAN HU &nbsp; / &nbsp; งานเสนอขาย</strong><button id="draft">＋ สร้างงาน</button></div>
+<div id="counts"></div>
+<div class="fields"><input id="custName" placeholder="ชื่อลูกค้า เช่น GAC"><button id="addCust">เพิ่มลูกค้า</button><button id="reloadJobs">อัปเดต</button></div>
+<datalist id="customers"></datalist>
+<div class="fields"><input id="jq" placeholder="ค้นหาเลขที่งานหรือลูกค้า"><select id="jfilter"><option value="open">กำลังเปิดงาน</option><option value="closed">ประวัติปิดงาน</option><option value="all">ทุกงาน</option></select></div>
+<div id="joblist"></div>
+<p id="notice" role="status"></p>
+<div id="share" hidden><label>ลิงก์ส่วนตัว • คัดลอกเก็บไว้ ปิดหน้านี้แล้วต้องออกลิงก์ใหม่<input id="url3" readonly></label><button id="copy3">คัดลอกลิงก์</button></div>
+<div id="detail"></div>
+</section>
+<h3>Reservations · รายการจอง</h3>
+<dialog id="confirm3"><b id="stage"></b><h3 id="question"></h3><p id="recap"></p><div class="offerHead"><button id="quit3">ยกเลิก</button><button class="pri" id="yes3"></button></div></dialog>
+<dialog id="offers" style="width:min(950px,96vw)">
+<div class="offerHead"><strong>Individual fish offers</strong><button id="exitDraft">Close</button></div>
+<div id="editDraft">
+<p>THAI QIAN HU &nbsp; / &nbsp; PILOT 01</p>
+<h2>Prepare an offer</h2>
+<div class="fields"><label>เลขที่งาน (กรอกเอง)<input id="jobLabel" maxlength="90" placeholder="GAC 28/01/27"></label><label>Customer<input list="customers" id="customer" maxlength="60" placeholder="Company or name"></label>
+<label>Market<select id="market"><option value="USD">Export · USD</option><option value="THB">Local · THB</option></select></label>
+<label>Find fish<input id="findFish" type="search" placeholder="Fish ID or folder"></label></div>
+<p>Choose fish from thai-qianhu. Confirm availability, ID and size with QT, then check price approval. Changing markets clears prices and approvals.</p>
+<div class="fields"><button id="blank">Excel template</button><label>Import completed template<input type="file" id="sheet" accept=".xlsx"></label></div>
+<p id="feedback" role="status"></p>
+<div id="stock"></div>
+<div class="offerHead"><strong id="picked"></strong><button id="see">Preview offer</button></div>
+<small>ตรวจตัวอย่างก่อนยืนยัน ระบบจะล็อกปลาทั้งหมดเมื่อสร้างลิงก์เท่านั้น</small>
+</div>
+<iframe id="sample" hidden title="Customer preview" style="border:0;width:100%;height:73vh"></iframe><button hidden id="publish">ยืนยันเปิดงาน ล็อกปลา และสร้างลิงก์</button><p id="pubErr"></p>
+</dialog>
+<div class="bar">
+      <input id="q" type="search" placeholder="Search name or fish code">
+      <select id="fc"></select>
+      <select id="fs"><option value="active">Reserved + Sold</option><option value="reserved">Reserved only</option><option value="sold">Sold only</option><option value="cancelled">Cancelled</option><option value="all">All</option></select>
+    </div>
+    <div class="sum" id="sum"></div>
+    <div id="list"></div>
+  </div>
+</div>
+<div id="toasts"></div>
+<dialog id="nt"><div class="dl">
+  <h3>Notifications · ออเดอร์ที่เข้ามา</h3>
+  <div class="drow" style="flex-wrap:wrap;align-items:center"><label class="opt" style="padding:8px 10px;flex:none"><input type="checkbox" id="nsound"><span>Sound</span></label><button id="ndesk"></button></div>
+  <div class="nlist" id="nlist"></div>
+  <div class="drow"><button id="nclose">Close</button></div>
+</div></dialog>
+<dialog id="cd"><div class="dl">
+  <h3>Org Codes (โค้ดองค์กรประจำโฟลเดอร์)</h3>
+  <div style="font-size:13px;color:var(--muted)">Type the code next to each folder, then press Save. Used only in the Excel report, never shown to customers. Clear a code and save to remove it.</div>
+  <div class="cadd"><input id="cq" type="search" placeholder="Search folder or code"><label class="opt" style="padding:8px 10px"><input type="checkbox" id="cmiss"><span>Only folders without a code</span></label></div>
+  <div class="clist" id="clist"></div>
+  <div class="cadd"><input id="cnname" placeholder="Add a folder name not listed above"><input id="cncode" placeholder="Code" style="max-width:150px"><button id="cadd">Add</button></div>
+  <div class="cmsg" id="cmsg"></div>
+  <div class="drow"><button id="csave" class="pri">Save changes</button><button id="cclose">Close</button></div>
+</div></dialog>
+<script>
+const SUPABASE_URL=window.TQH?.url,SUPABASE_PUBLISHABLE_KEY=window.TQH?.key;
+if(!SUPABASE_URL?.startsWith('https://')||!SUPABASE_PUBLISHABLE_KEY?.startsWith('sb_publishable_')||SUPABASE_PUBLISHABLE_KEY.includes('REPLACE')){
+ document.body.textContent='กรุณาตั้งค่า config.js ของ Project ใหม่ก่อนใช้งาน';throw Error('Setup required')
+}
+const $=s=>document.querySelector(s);
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+const VID=/\.(mp4|webm|m4v|mov)$/i;
+let ROWS=[],CH=null;
+function show(v){$("#loginView").hidden=v!=="login";$("#appView").hidden=v!=="app"}
+async function enter(){
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){show("login");return false}
+  const {data,error}=await sb.rpc("is_admin");
+  if(error||data!==true){await sb.auth.signOut();show("login");$("#lerr").textContent="This account is not an admin.";return false}
+  $("#who").textContent=session.user.email;show("app");window.qhLoad();await load();subscribe();return true}
+$("#lgo").onclick=async()=>{
+  $("#lerr").textContent="";
+  const {error}=await sb.auth.signInWithPassword({email:$("#em").value.trim(),password:$("#pw").value});
+  if(error){$("#lerr").textContent=error.message;return}
+  $("#pw").value="";await enter()};
+$("#pw").addEventListener("keydown",e=>{if(e.key==="Enter")$("#lgo").click()});
+$("#logout").onclick=async()=>{try{const r=await navigator.serviceWorker?.getRegistration();const sub=await r?.pushManager?.getSubscription();if(sub){await sub.unsubscribe();await sb.from("push_subscriptions").delete().eq("endpoint",sub.endpoint)}}catch{}if(CH){sb.removeChannel(CH);CH=null}await sb.auth.signOut();location.reload()};
+$("#refresh").onclick=()=>{load();window.qhLoad()};
+async function fetchAll(){
+  const out=[],step=1000;
+  for(let from=0;;from+=step){
+    const {data,error}=await sb.from("fish_reservations").select("*").order("created_at",{ascending:false}).order("id",{ascending:false}).range(from,from+step-1);
+    if(error)throw error;
+    out.push(...(data||[]));if(!data||data.length<step)break}
+  return out}
+async function load(){
+  try{ROWS=await fetchAll()}catch(error){$("#sum").textContent="Error: "+error.message;return}
+  const cur=$("#fc").value;const cats=[...new Set(ROWS.map(r=>r.catalog_key))].sort();
+  $("#fc").innerHTML="";const o=document.createElement("option");o.value="";o.textContent="All links";$("#fc").appendChild(o);
+  cats.forEach(c=>{const x=document.createElement("option");x.value=c;x.textContent=c;$("#fc").appendChild(x)});
+  $("#fc").value=cats.includes(cur)?cur:"";render();initSeen();updateBadge();if($("#nt").open)drawNotif(SEEN)}
+function subscribe(){
+  if(CH)return;
+  CH=sb.channel("admin_res").on("postgres_changes",{event:"*",schema:"public",table:"fish_reservations"},p=>{if(p.eventType==="INSERT"&&p.new)queueNew(p.new);scheduleLoad();clearTimeout(window.qhTimer);window.qhTimer=setTimeout(window.qhLoad,900)}).subscribe()}
+function thumb(r){
+  if(!r.base_url||!r.folder||!r.file)return null;
+  const u=r.base_url+[r.folder,r.file].map(encodeURIComponent).join("/");
+  if(VID.test(r.file)){const v=document.createElement("video");v.className="th";v.muted=true;v.preload="metadata";v.src=u+"#t=0.1";return v}
+  const i=new Image();i.className="th";i.loading="lazy";i.alt="";i.src=u;i.onerror=()=>i.remove();return i}
+function btn(label,cls,fn){const b=document.createElement("button");b.textContent=label;if(cls)b.className=cls;b.onclick=fn;return b}
+function match(r,q,fs){
+  return (fs==="all"||(fs==="active"?r.status!=="cancelled":r.status===fs))
+    &&(!q||(r.reserved_by+" "+r.fish_code+" "+r.folder).toLowerCase().includes(q))}
+function render(){
+  const q=$("#q").value.trim().toLowerCase(),fc=$("#fc").value,fs=$("#fs").value;
+  const rows=ROWS.filter(r=>(!fc||r.catalog_key===fc)&&match(r,q,fs));
+  const groups=new Map();rows.forEach(r=>{const k=r.catalog_key+"\u0000"+r.reserved_by;if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r)});
+  $("#sum").textContent=`${rows.length} fish · ${groups.size} customers`;
+  const list=$("#list");list.innerHTML="";
+  if(!rows.length){list.innerHTML='<div class="empty">No reservations</div>';return}
+  groups.forEach((rs,k)=>{
+    const [cat,name]=k.split("\u0000"),g=document.createElement("div");g.className="grp";
+    const h=document.createElement("div");h.className="gh";const t=document.createElement("b");t.textContent=name;
+    const sm=document.createElement("small");sm.textContent=`${cat} · ${rs.length} fish`;
+    const cp=btn("Copy","",async()=>{const text=`${name} (${cat})\n`+rs.filter(r=>r.status!=="cancelled").map(r=>`${r.folder}: ${r.fish_code}`).join("\n");try{await navigator.clipboard.writeText(text);cp.textContent="Copied ✓"}catch(e){prompt("Copy:",text)}});
+    h.append(t,sm,cp);g.appendChild(h);
+    rs.forEach(r=>{
+      const row=document.createElement("div");row.className="row";const th=thumb(r);if(th)row.appendChild(th);
+      const info=document.createElement("div");info.className="info";
+      const b=document.createElement("b");b.textContent=r.fish_code||r.code_key;const st=document.createElement("span");st.className="st "+r.status;st.textContent=r.status;b.appendChild(st);
+      const d1=document.createElement("div");d1.textContent=r.folder||"";const d2=document.createElement("div");d2.textContent=new Date(r.created_at).toLocaleString();
+      info.append(b,d1,d2);row.appendChild(info);
+      const a=document.createElement("div");a.className="acts";
+      if(r.qh3_job)a.append(btn("V3 · เปิดงาน",null,()=>window.openJob(r.qh3_job)));
+      row.appendChild(a);g.appendChild(row)});
+    list.appendChild(g)})}
+
+/* ===== Export Excel ===== */
+let PRICECOL="Price",CURRENCY="",PRICEDATA=[],PM={};
+/* ลำดับคอลัมน์ในรายงาน: Org Code / Fish Code / Fish Category / Price / Customer Name / Status / Catalog Link / Reserved At / Admin Note */
+const xcols=()=>["Org Code","Fish Code","Fish Category",PRICECOL,"Customer Name","Status","Catalog Link","Reserved At","Admin Note"];
+const norm=t=>String(t||"").toLowerCase().replace(/[\s_-]+/g,"");
+let CODEMAP=new Map();
+async function fetchCodes(){
+  const m=new Map();
+  for(let from=0;;from+=1000){
+    const {data,error}=await sb.from("folder_codes").select("folder_key,org_code").range(from,from+999);
+    if(error)throw error;
+    (data||[]).forEach(r=>m.set(r.folder_key,r.org_code));
+    if(!data||data.length<1000)break}
+  return m}
+const nat=(a,b)=>String(a||"").localeCompare(String(b||""),undefined,{numeric:true,sensitivity:"base"});
+const p2=n=>String(n).padStart(2,"0");
+const fmtDT=d=>{const x=new Date(d);return isNaN(x)?"":`${x.getFullYear()}-${p2(x.getMonth()+1)}-${p2(x.getDate())} ${p2(x.getHours())}:${p2(x.getMinutes())}:${p2(x.getSeconds())}`};
+const today=()=>{const x=new Date();return `${x.getFullYear()}-${p2(x.getMonth()+1)}-${p2(x.getDate())}`};
+/* ===== Org Codes (กรอก/แก้โค้ดองค์กรในหน้านี้) ===== */
+function updateMissing(){}
+async function fetchCodeRows(){
+  const out=[];
+  for(let from=0;;from+=1000){
+    const {data,error}=await sb.from("folder_codes").select("id,folder_name,org_code").order("folder_name").range(from,from+999);
+    if(error)throw error;
+    out.push(...(data||[]));if(!data||data.length<1000)break}
+  return out}
+let CROWS=[];
+function cmsg(t,ok){const e=$("#cmsg");e.textContent=t||"";e.className="cmsg"+(ok?" ok":"")}
+async function loadCodeList(){
+  const saved=await fetchCodeRows(),m=new Map();
+  saved.forEach(r=>m.set(norm(r.folder_name),{key:norm(r.folder_name),name:r.folder_name,code:r.org_code||"",orig:r.org_code||"",id:r.id}));
+  ROWS.forEach(r=>{if(!r.folder)return;const k=norm(r.folder);if(!m.has(k))m.set(k,{key:k,name:r.folder,code:"",orig:"",id:null})});
+  CROWS=[...m.values()].sort((a,b)=>nat(a.name,b.name));
+  CODEMAP=new Map(saved.map(r=>[norm(r.folder_name),r.org_code]));
+  drawCodes()}
+async function openCodes(){
+  cmsg("");$("#clist").textContent="Loading…";$("#cd").showModal();
+  try{await loadCodeList()}
+  catch(e){$("#clist").textContent="";cmsg(/folder_codes/.test(e.message||"")?"The org code table is not set up yet. Run folder-codes.sql in Supabase first.":"Error: "+(e.message||e))}}
+function drawCodes(){
+  const q=$("#cq").value.trim().toLowerCase(),onlyMiss=$("#cmiss").checked,list=$("#clist");list.innerHTML="";
+  const miss=CROWS.filter(r=>!r.code.trim()).length;
+  const rows=CROWS.filter(r=>(!onlyMiss||!r.code.trim())&&(!q||(r.name+" "+r.code).toLowerCase().includes(q)));
+  if(!rows.length){list.innerHTML='<div class="empty">No folders</div>'}
+  rows.forEach(r=>{
+    const d=document.createElement("div");d.className="cr"+(r.code.trim()?"":" miss");
+    const n=document.createElement("div");n.className="fn";n.textContent=r.name;
+    const i=document.createElement("input");i.value=r.code;i.placeholder="Org code";i.maxLength=60;
+    i.oninput=()=>{r.code=i.value;d.classList.toggle("miss",!r.code.trim())};
+    d.append(n,i);
+    if(!r.code.trim()){const t=document.createElement("span");t.className="tg";t.textContent="no code";d.appendChild(t)}
+    list.appendChild(d)});
+  cmsg(`${CROWS.length} folders · ${miss} without a code`)}
+$("#cadd").onclick=()=>{
+  const name=$("#cnname").value.trim(),code=$("#cncode").value.trim();
+  if(!name){cmsg("Please type a folder name.");return}
+  const k=norm(name),ex=CROWS.find(r=>r.key===k);
+  if(ex){if(code)ex.code=code}else CROWS.push({key:k,name,code,orig:"",id:null});
+  CROWS.sort((a,b)=>nat(a.name,b.name));$("#cnname").value="";$("#cncode").value="";drawCodes()};
+$("#csave").onclick=async()=>{
+  const changed=CROWS.filter(r=>r.code.trim()!==r.orig);
+  if(!changed.length){cmsg("No changes to save.");return}
+  const b=$("#csave");b.disabled=true;b.textContent="Saving…";let ok=0,fail=null;
+  for(const r of changed){
+    const code=r.code.trim();let error=null;
+    if(r.id){error=(code?await sb.from("folder_codes").update({org_code:code}).eq("id",r.id):await sb.from("folder_codes").delete().eq("id",r.id)).error}
+    else if(code){error=(await sb.from("folder_codes").insert({folder_name:r.name,org_code:code})).error}
+    else continue;
+    if(error){fail=`${r.name}: ${error.message}`;break}
+    ok++}
+  b.disabled=false;b.textContent="Save changes";
+  try{await loadCodeList()}catch(e){}
+  if(fail)cmsg("Stopped at "+fail+` (${ok} saved)`);else cmsg(`Saved ${ok} change(s) ✓`,true);
+  updateMissing()};
+$("#oc").onclick=openCodes;$("#cclose").onclick=()=>$("#cd").close();
+$("#cq").addEventListener("input",drawCodes);$("#cmiss").addEventListener("change",drawCodes);
+
+/* ===== Notifications (แจ้งเตือนออเดอร์ใหม่ + ดูย้อนหลัง) ===== */
+let SEEN=null;try{SEEN=localStorage.getItem("adm_seen")}catch(e){}
+let SOUND=true;try{SOUND=localStorage.getItem("adm_sound")!=="0"}catch(e){}
+const saveSeen=()=>{try{localStorage.setItem("adm_seen",SEEN)}catch(e){}};
+/* 1 ออเดอร์ = รายการที่ลูกค้าคนเดียวกดจองพร้อมกัน (ลิงก์+ชื่อ+เวลาเดียวกัน) */
+function orders(){
+  const m=new Map();
+  ROWS.forEach(r=>{const k=r.catalog_key+"\u0000"+r.reserved_by+"\u0000"+r.created_at;let o=m.get(k);
+    if(!o){o={catalog:r.catalog_key,name:r.reserved_by,at:r.created_at,items:[]};m.set(k,o)}o.items.push(r)});
+  return [...m.values()].sort((a,b)=>new Date(b.at)-new Date(a.at))}
+function initSeen(){if(SEEN)return;const o=orders();SEEN=o.length?o[0].at:new Date().toISOString();saveSeen()}
+function unreadCount(){return SEEN?orders().filter(o=>new Date(o.at)>new Date(SEEN)).length:0}
+function updateBadge(){const n=unreadCount(),b=$("#bn");b.hidden=!n;b.textContent=n>99?"99+":String(n);document.title=(n?`(${n}) `:"")+"Qian Hu · Reservations (Admin)"}
+function beep(){
+  if(!SOUND)return;
+  try{const C=window.AudioContext||window.webkitAudioContext,c=new C(),o=c.createOscillator(),g=c.createGain();
+    o.type="sine";o.frequency.value=880;g.gain.setValueAtTime(.15,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.5);
+    o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.5);setTimeout(()=>c.close(),800)}catch(e){}}
+let PENDING=[],PT=null,LT=null;
+function queueNew(r){PENDING.push(r);clearTimeout(PT);PT=setTimeout(flushNew,1500)}
+function scheduleLoad(){clearTimeout(LT);LT=setTimeout(load,700)}
+function flushNew(){
+  const m=new Map();
+  PENDING.forEach(r=>{const k=r.catalog_key+"\u0000"+r.reserved_by+"\u0000"+r.created_at;
+    if(!m.has(k))m.set(k,{catalog:r.catalog_key,name:r.reserved_by,at:r.created_at,items:[]});m.get(k).items.push(r)});
+  PENDING=[];m.forEach(o=>toast(o));if(m.size)beep()}
+function toast(o){
+  const codes=o.items.map(r=>r.fish_code||r.code_key).join(", ");
+  const t=document.createElement("div");t.className="toast";
+  const h=document.createElement("b");h.textContent="New reservation · "+o.name;
+  const d=document.createElement("div");d.textContent=`${o.catalog} · ${o.items.length} fish: ${codes}`;
+  const a=document.createElement("div");a.className="ta";
+  a.append(btn("View","",()=>{showOrder(o);t.remove()}),btn("✕","",()=>t.remove()));
+  t.append(h,d,a);$("#toasts").prepend(t);setTimeout(()=>t.remove(),30000);
+  if(!VAPID_PUBLIC_KEY&&"Notification" in window&&Notification.permission==="granted"&&document.hidden){
+    try{new Notification("New reservation · "+o.name,{body:`${o.catalog} · ${o.items.length} fish: ${codes}`})}catch(e){}}}
+function showOrder(o){
+  $("#fc").value=[...$("#fc").options].some(x=>x.value===o.catalog)?o.catalog:"";
+  $("#q").value=o.name;$("#fs").value="all";render();window.scrollTo(0,0)}
+function drawNotif(prev){
+  const list=$("#nlist");list.innerHTML="";const os=orders().slice(0,100);
+  if(!os.length){list.innerHTML='<div class="empty">No reservations yet</div>';return}
+  os.forEach(o=>{
+    const unread=prev&&new Date(o.at)>new Date(prev);
+    const d=document.createElement("div");d.className="ni"+(unread?" new":"");
+    const h=document.createElement("div"),b=document.createElement("b");b.textContent=o.name;h.appendChild(b);
+    if(unread){const n=document.createElement("span");n.className="nb";n.textContent="NEW";h.appendChild(n)}
+    const m=document.createElement("small");m.textContent=`${o.catalog} · ${new Date(o.at).toLocaleString()}`;
+    const c=document.createElement("div");c.className="nc";
+    const canc=o.items.filter(r=>r.status==="cancelled").length;
+    c.textContent=`${o.items.length} fish: `+o.items.map(r=>r.fish_code||r.code_key).join(", ")+(canc?` (${canc} cancelled)`:"");
+    d.append(h,m,c,btn("Show in list","",()=>{$("#nt").close();showOrder(o)}));list.appendChild(d)})}
+const VAPID_PUBLIC_KEY=window.TQH.pushKey;
+const urlB64=s=>{const p="=".repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from([...r].map(c=>c.charCodeAt(0)))};
+async function pushState(){if(!VAPID_PUBLIC_KEY)return "unsupported";
+  if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window))return "unsupported";
+  if(Notification.permission==="denied")return "denied";
+  try{const reg=await navigator.serviceWorker.ready,s=await reg.pushManager.getSubscription();if(s&&Notification.permission==="granted")return "on"}catch(e){}
+  return "off"}
+async function syncNotifUI(){
+  $("#nsound").checked=SOUND;const b=$("#ndesk"),st=await pushState();b.disabled=(st==="denied"||st==="unsupported");
+  b.textContent=st==="on"?"Push notifications: ON (tap to turn off)":st==="denied"?"Push is blocked in iPhone Settings":st==="unsupported"?"Push: add this app to Home Screen first":"Enable push notifications"}
+function openNotif(){
+  const prev=SEEN;drawNotif(prev);syncNotifUI();$("#nt").showModal();
+  const os=orders();if(os.length){SEEN=os[0].at;saveSeen()}updateBadge()}
+$("#bell").onclick=openNotif;$("#nclose").onclick=()=>$("#nt").close();
+$("#nsound").onchange=e=>{SOUND=e.target.checked;try{localStorage.setItem("adm_sound",SOUND?"1":"0")}catch(_){}if(SOUND)beep()};
+$("#ndesk").onclick=async()=>{
+  const st=await pushState();
+  try{
+    const reg=await navigator.serviceWorker.ready;
+    if(st==="on"){const s=await reg.pushManager.getSubscription();if(s){await sb.from("push_subscriptions").delete().eq("endpoint",s.endpoint);await s.unsubscribe()}}
+    else if(st==="off"){
+      const perm=await Notification.requestPermission();if(perm!=="granted"){syncNotifUI();return}
+      const s=(await reg.pushManager.getSubscription())||(await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlB64(VAPID_PUBLIC_KEY)}));
+      const j=s.toJSON(),{data:{session}}=await sb.auth.getSession();
+      const {error}=await sb.from("push_subscriptions").upsert({endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,user_id:session?session.user.id:null,user_agent:navigator.userAgent.slice(0,200)},{onConflict:"endpoint"});
+      if(error)alert("Could not save this device: "+error.message)}
+  }catch(e){alert("Push error: "+(e.message||e))}
+  syncNotifUI()};
+["q","fc","fs"].forEach(id=>$("#"+id).addEventListener(id==="q"?"input":"change",render));
+/* ===== PWA (install on iPhone / Android) ===== */
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+(()=>{const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),st=window.navigator.standalone||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);
+  if(ios&&!st)$("#iosHint").hidden=false})();
+(()=>{
+ const base=window.TQH.media;
+ const repo=window.TQH.repo;
+ const notice=t=>$("#notice").textContent=t;
+ const api=async(op,p={})=>{const {data,error}=await sb.rpc("qh3_admin",{op,p});if(error)throw error;return data};
+ let data={jobs:[],customers:[],busy:[]},current=null,epoch=0;
+ const makeEl=(tag,t)=>{const el=document.createElement(tag);el.textContent=t;return el};
+ function drawJobs(){
+  const list=$("#joblist"),q=$("#jq").value.trim().toLowerCase(),status=$("#jfilter").value;
+  list.replaceChildren();
+  const n=data.jobs.filter(j=>!j.closed).length;
+  $("#counts").textContent='เปิดอยู่ '+n+' งาน  ·  ปิดแล้ว '+(data.jobs.length-n)+' งาน  ·  ลูกค้า '+data.customers.length+' ราย';
+  for(const j of data.jobs)if((status==='all'||(j.closed?'closed':'open')===status)&&(j.label+' '+j.customer).toLowerCase().includes(q))
+   list.append(btn(j.label+'  ·  '+j.customer+'  /  '+j.currency+(j.closed?'  ·  ปิดแล้ว':''),'',()=>safe(()=>detail(j.id))));
+  if(!list.children.length)list.textContent='ไม่มีงานที่ตรงกัน';
+ }
+ async function safe(fn){try{notice('');await fn()}catch(e){notice(e.message||String(e))}}
+ function busy(){
+  const keys=new Set(data.busy);
+  for(const r of rows){
+   r.on.disabled=keys.has(norm(r.id));if(r.on.disabled)r.on.checked=false;
+   r.line.title=r.on.disabled?'ติดล็อกในงานหรือการจองเดิม':'';
+   r.badge.textContent=r.on.disabled?' • ล็อกแล้ว':'';
+  }count()
+ }
+ async function refresh(){
+  const id=epoch,next=await api('list');if(id!==epoch||$("#appView").hidden)return;
+  data=next;$("#customers").replaceChildren(...data.customers.map(c=>makeEl('option',c)));
+  drawJobs();busy();
+  if(current)await detail(current)
+ }
+ window.openJob=id=>safe(async()=>{await detail(id);$("#detail").scrollIntoView()});window.qhLoad=()=>safe(refresh);
+ $("#reloadJobs").onclick=window.qhLoad;
+ $("#jq").oninput=$("#jfilter").onchange=drawJobs;
+ $("#addCust").onclick=()=>safe(async()=>{const customer=$("#custName").value.trim();if(!customer)return;await api('customer',{customer});$("#custName").value='';await refresh();notice('เพิ่มลูกค้า '+customer+' แล้ว')});
+ function share(url,token,job){$("#share").dataset.job=job;$("#url3").value=window.TQH.customer+'offer.html#'+token;$("#share").hidden=false;$("#copy3").textContent='คัดลอกลิงก์'}
+ $("#copy3").onclick=()=>safe(async()=>{await navigator.clipboard.writeText($("#url3").value);$("#copy3").textContent='คัดลอกแล้ว'});
+ function reserve(j,x){
+  let stage=0;const dialog=$("#confirm3");
+  function screen(){
+   $("#stage").textContent='จองแทนลูกค้า • '+(stage+1)+' / 3';
+   $("#question").textContent=['คุณกำลังจะจองแทนลูกค้า ตรวจสอบรายการก่อนดำเนินการ','ลูกค้าไม่สามารถยกเลิกเองได้ เฉพาะพนักงานเท่านั้นที่ยกเลิกได้','ยืนยันการจองทันทีหรือไม่?'][stage];
+   $("#recap").textContent=[j.label,j.customer,x.code,x.price,j.currency,$("#who").textContent].join(' · ');
+   $("#yes3").textContent=['ดำเนินการต่อ','เข้าใจแล้ว','ใช่ ยืนยันจอง'][stage]
+  }
+  $("#quit3").onclick=()=>dialog.close();
+  $("#yes3").onclick=e=>{
+   if(e.detail>1)return;
+   if(stage<2){stage++;screen();return}
+   dialog.close();safe(async()=>{
+    const {error}=await sb.rpc('qh3_offer',{p_job:j.id,p_codes:[x.code],p_token:null});if(error)throw error;
+    await refresh();await load();notice('จอง '+x.code+' แล้ว')
+   })
+  };screen();dialog.showModal()
+ }
+ async function detail(id){
+  if($("#share").dataset.job!==id){$("#share").hidden=true;$("#url3").value=""}
+  current=id;const j=data.jobs.find(a=>a.id===id);if(!j)return;
+  if(j.closed){$("#share").hidden=true;$("#url3").value=""}
+  $("#detail").replaceChildren();
+  const d=await api('detail',{job:id});if(id!==current)return;
+  const panel=$("#detail"),pending=d.items.filter(x=>x.state==='reserved');
+  panel.replaceChildren(makeEl('h3',j.label+' · '+j.customer+' / '+(j.closed?'ปิดแล้ว':'ค้างจอง '+pending.length+' ตัว')));
+  const actions=makeEl('div','');actions.className='fields';panel.append(actions);
+  actions.append(btn('Excel งานนี้','',()=>safe(async()=>{
+   if(!window.XLSX)throw Error('Excel library unavailable');
+   const wb=XLSX.utils.book_new();
+   const codes=await fetchCodes();
+   XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(d.items.map(x=>({"Org Code":codes.get(norm(x.folder))||"",Job:j.label,Customer:j.customer,Code:x.code,Variety:x.variety,Folder:x.folder,File:x.file,Size:x.cm,Price:x.price,Currency:j.currency,Status:x.state,Opened:j.opened,Closed:j.closed||''}))),"Fish");
+   XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(d.events),"History");XLSX.writeFile(wb,j.label.replace(/[^a-zA-Z0-9_-]/g,'_')+'.xlsx')
+  })));
+  if(!j.closed){
+   actions.append(btn('ออกลิงก์ใหม่','',()=>safe(async()=>{if(confirm('ลิงก์เดิมของ '+j.label+' จะใช้ไม่ได้ ยืนยัน?')){const r=await api('rotate',{job:id});share(j.base,r.token,id);await refresh()}})),
+   btn('ปิดงาน','no',()=>safe(async()=>{
+    if(pending.length)return notice('ต้องขายหรือยกเลิกจองก่อน • '+pending.map(x=>x.code).join(', '));
+    if(!confirm('ปิดงาน '+j.label+' ปิดลิงก์และคืนรหัสให้ใช้งานใหม่?'))return;
+    await api('close',{job:id});$("#share").hidden=true;$("#url3").value='';await refresh();notice('ปิดงานแล้ว')
+   })))
+  }
+  for(const x of d.items){
+   const line=makeEl('div','');line.className='fishLine';
+   const media=thumb({base_url:j.base,folder:x.folder,file:x.file});if(media)line.append(media);
+   line.append(makeEl('span',[x.code,x.variety,x.cm+' cm',j.currency+' '+x.price,x.state].join(' · ')));
+   if(!j.closed&&x.state==='offered')line.append(btn('จองแทน','go',()=>reserve(j,x)));
+   if(!j.closed&&x.state==='reserved')for(const [op,title] of [['sold','ขายแล้ว'],['cancel','ยกเลิกจอง']])
+    line.append(btn(title,op==='sold'?'go':'no',()=>safe(async()=>{
+     if(!confirm(title+' • '+j.label+' • '+x.code+(op==='cancel'?' ยังคงล็อกไว้ในงานเดิม':' ยืนยันขายแล้ว?')))return;
+     await api(op,{job:id,code:x.code,booking:x.booking});await refresh();await load()
+    })));
+   panel.append(line)
+  }
+  const history=makeEl('details','');history.append(makeEl('summary','ประวัติ • '+d.events.length));
+  for(const e of d.events)history.append(makeEl('small',[new Date(e.at).toLocaleString(),e.action,e.code,e.actor||'Customer link'].filter(Boolean).join(' · ')));
+  panel.append(history)
+ }
+
+ const panel=$("#offers"), frame=$("#sample"), stock=$("#stock"), market=$("#market");
+ let rows=[], key="", loaded=false;
+ const note=t=>$("#feedback").textContent=t;
+ const columns=["Fish ID","Original photo filename","Species/Variety","Size (cm)","Selling price","Currency","Tank location","Supplier or breeding source","Received date","QT availability","Selling price approval","Target customer or market"];
+ const yes=v=>/^(yes|approved|confirmed|available|ผ่าน|อนุมัติ)$/i.test(String(v).trim());
+ function count(){
+   $("#picked").textContent=rows.filter(r=>r.on.checked).length+" selected · "+market.value;
+ }
+ function filter(){
+   const q=$("#findFish").value.trim().toLowerCase();
+   for(const r of rows)r.line.hidden=!(r.id+" "+r.folder).toLowerCase().includes(q);
+ }
+ function make(folder,file){
+   const id=file.replace(/\.[^.]+$/,""),line=document.createElement("div");
+   line.className="fishLine";
+   function field(title,type){
+     const label=document.createElement("label"),input=document.createElement("input");input.type=type;
+     if(type==="checkbox")label.append(input," "+title);
+     else{input.min="0.01";input.step="0.01";label.append(title,input)}
+     line.append(label);return input
+   }
+   const on=field(id+" · "+folder,"checkbox"),size=field("Size (cm)","number"),price=field("Price","number"),qt=field("QT verified","checkbox"),approved=field("Approved","checkbox");
+   size.oninput=()=>qt.checked=false;price.oninput=()=>approved.checked=false;
+   const badge=makeEl('b','');line.firstChild.append(badge);
+   line.append(thumb({base_url:base,folder,file}));
+   stock.append(line);rows.push({badge,id,folder,file,line,on,size,price,qt,approved,variety:folder});
+ }
+ $("#draft").onclick=async()=>{
+   panel.showModal();note('ตรวจสถานะล่าสุด…');
+   try{await refresh()}catch(e){note(e.message);return}if(loaded){note('ตรวจรหัสแล้ว');return}
+   note("Loading media from thai-qianhu…");
+   try{
+     const res=await fetch("https://api.github.com/repos/"+repo+"/git/trees/HEAD?recursive=1");
+     if(!res.ok)throw Error();
+     const j=await res.json();if(j.truncated)throw Error();
+     if($("#appView").hidden||loaded)return;
+     for(const t of j.tree){
+       const p=t.path.split("/");
+       if(t.type==="blob"&&p.length===2&&!/^[._]|^(assets|docs|node_modules)$/i.test(p[0])&&/\.(jpg|jpeg|webp|png|avif|gif|mp4|webm|mov|m4v)$/i.test(p[1]))make(...p)
+     }
+     loaded=!!rows.length;filter();busy();note(loaded?rows.length+" media files · Choose one file per Fish ID.":"No media in category folders.");
+   }catch{note("Could not load the full GitHub catalog. Close and reopen to retry.")}
+ };
+ $("#findFish").oninput=filter;stock.onchange=count;
+ market.onchange=()=>{for(const r of rows){r.price.value="";r.approved.checked=false}count()};
+ $("#blank").onclick=()=>{
+   if(!window.XLSX||!loaded)return note("Wait for media and Excel tools to load.");
+   const wb=XLSX.utils.book_new(), chosen=rows.filter(r=>r.on.checked);
+   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([columns,...(chosen.length?chosen:rows).map(r=>[r.id,r.file,r.variety,r.size.value,r.price.value,market.value,"","","",r.qt.checked?"Yes":"",r.approved.checked?"Yes":"",""])]),"Fish");
+   XLSX.writeFile(wb,"TQH_pilot_draft.xlsx");
+ };
+ $("#sheet").onchange=async e=>{
+   const file=e.target.files[0];e.target.value="";if(!file)return;
+   try{
+     if(!loaded||!window.XLSX||file.size>5000000)throw Error();
+     const wb=XLSX.read(await file.arrayBuffer(),{type:"array"});
+     const [head,...data]=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:"",raw:false,blankrows:false});
+     if(columns.some((h,i)=>head[i]!==h))throw Error();
+     const updates=new Map();
+     for(const [id,name,v,size,price,c,,,,qt,ok] of data){
+       if(!size&&!price)continue;
+       const hits=rows.filter(r=>r.id===id&&r.file===name);
+       if(hits.length!==1||hits[0].on.disabled||updates.has(hits[0])||c!==market.value||!(+size>0&&+price>0))throw Error();
+       updates.set(hits[0],{size,price,qt,ok,v})
+     }
+     if(!updates.size)throw Error();
+     rows.forEach(r=>r.on.checked=false);
+     updates.forEach((x,r)=>{r.on.checked=true;r.size.value=x.size;r.price.value=x.price;r.qt.checked=yes(x.qt);r.approved.checked=yes(x.ok);r.variety=x.v||r.folder});
+     count();note("Imported "+updates.size+" rows. Internal registration fields remain in Excel.")
+   }catch{note("Check draft template, file names, duplicate IDs, sizes, prices and currency. Use Yes for confirmed checks.")}
+ };
+ function back(){
+   $("#publish").hidden=true;$("#pubErr").textContent='';draft=null;frame.hidden=true;frame.removeAttribute("src");$("#editDraft").hidden=false;$("#exitDraft").textContent="Close";
+   if(key)sessionStorage.removeItem(key);key=""
+ }
+ let draft=null;$("#see").onclick=()=>{
+   const label=$("#jobLabel").value.trim();if(!label)return note("กรอกเลขที่งานเองก่อน");const customer=$("#customer").value.trim(),picked=rows.filter(r=>r.on.checked);
+   if(picked.length>300||picked.some(r=>!/^[A-Za-z0-9][A-Za-z0-9 _-]{0,79}$/.test(r.id)))return note("เลือกไม่เกิน 300 ตัว รหัสต้องเริ่มด้วยตัวเลขหรือตัวอักษรอังกฤษ ใช้ช่องว่าง _ และ - ได้");
+   if(!customer||!picked.length)return note("Enter a customer and select at least one fish.");
+   if(picked.some(r=>!r.qt.checked||!r.approved.checked||!(+r.price.value>0&&+r.size.value>0)||!r.price.validity.valid||!r.size.validity.valid))return note("Check size, price, QT and approval for every selected fish.");
+   if(new Set(picked.map(r=>r.id.toLowerCase().replace(/[\s_-]+/g,""))).size!==picked.length)return note("Duplicate Fish ID. Select only one file per fish.");
+   const items=picked.map(r=>({qt:true,approved:true,id:r.id,folder:r.folder,file:r.file,variety:r.variety,size:+r.size.value,price:+r.price.value}));
+
+   draft={label,customer,currency:market.value,items,base};
+   $("#editDraft").hidden=true;$("#exitDraft").textContent="กลับไปแก้ไข";frame.hidden=false;
+   $("#publish").hidden=false;panel.scrollTop=0;
+   frame.onload=()=>{if(draft)frame.contentWindow.postMessage({preview:draft},location.origin)};
+   frame.src="./preview.html?preview=1"
+ };
+ $("#publish").onclick=async()=>{
+   if(!draft||!confirm('เปิดงาน '+draft.label+' • '+draft.customer+' • ล็อก '+draft.items.length+' ตัว?'))return;
+   const b=$("#publish"),d=draft;b.disabled=true;$("#exitDraft").disabled=true;
+   try{
+    const r=await api('publish',d);
+    if($("#appView").hidden)return;
+    panel.close();back();$("#jobLabel").value=$("#customer").value='';
+    stock.replaceChildren();rows=[];loaded=false;
+    current=r.id;$("#jfilter").value="open";$("#jq").value="";share(base,r.token,r.id);await safe(refresh)
+   }catch(e){$("#pubErr").textContent=e.code==='23505'?'เลขที่งานหรือรหัสซ้ำ':e.message}
+   finally{b.disabled=false;$("#exitDraft").disabled=false}
+ };
+ $("#exitDraft").onclick=()=>frame.hidden?panel.close():back();panel.onclose=back;panel.oncancel=e=>{if($("#publish").disabled)e.preventDefault()};
+ $("#logout").addEventListener("click",()=>{epoch++;current=null;panel.close();$("#confirm3").close();$("#share").hidden=true;$("#url3").value=""},{once:true});
+})();
+
+enter();
+</script>
+</body>
+</html>
